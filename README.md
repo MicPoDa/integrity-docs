@@ -7,25 +7,36 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Version **0.0.7** provides the capabilities below with database schema **6**.
+Version **0.0.8** provides the capabilities below with database schema **7**.
 Use the immutable release digest for production; review the supplied security
 assessment and upgrade instructions before replacing an older installation.
 
 The service provides an informational web page, public technical endpoints, OpenAPI and
 protected Web APIs,
-immutable instance identity, a local SQLite database (schema **6**, users,
+immutable instance identity, a local SQLite database (schema **7**, users,
 grants, sessions and draft content), embedded forward migrations, persistent
 maintenance, structured daily
 logging, an administrative CLI, verified backup/restore, local login, a
 protected account
 workspace, user administration and Artifact/Skill draft management.
 
-Reader Access Tokens and public/protected read-only /rest/v1 delivery are
-available
-in this release. Binding lifecycle transitions, explicit recommendation,
-exact historical access and terminal logical deletion are implemented. External
-writes, external file storage and MCP are not implemented. No ORM,
-extra runtime dependency or external service is introduced.
+Reader and Editor Access Tokens authenticate external clients. Public/protected
+read-only `/rest/v1` delivery remains independent of the Editor-only
+`/rest/v1/management` API. Artifact-wide management settings are controlled only by
+Web Editors: existing/Web-created Artifacts start protected, REST-created Artifacts
+start manageable. Tokens cannot administer users, tokens or their management gate.
+Lifecycle, explicit recommendation, historical access and terminal deletion remain
+shared services. There is no automatic publication or recommendation.
+
+The shared workspace/public header includes the local Integrity logo and favicon.
+Existing confirmation dialogs also support Set/Clear recommendation in Version row
+menus. MCP, OAuth and external storage remain unimplemented. No additional runtime
+dependency or external service is introduced.
+
+The owner explicitly accepts the evaluated distribution and Editor-token residual
+risks through **2027-01-10 inclusive**, with no extension of the existing review
+deadline. Eight findings remain unknown; this is not a vulnerability-free claim.
+Review SECURITY.md and enforce its operating and reassessment conditions.
 
 ## Requirements and local quick start
 
@@ -46,7 +57,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.0.7
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.0.8
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```
@@ -370,3 +381,17 @@ Do not execute untrusted files/tools or restore untrusted databases. Internal ne
 restrictions are additional deployment-specific protection, not an image guarantee.
 Keep the host/container runtime and image patched; reassess relevant fixes, active
 exploitation, unknown findings and changed deployment conditions immediately.
+
+## Upgrade from 0.0.7
+
+0.0.8 migrates schema 6 to 7 transactionally after a verified coherent snapshot.
+Existing users, sessions, Reader token IDs/verifiers/grants and domain content are
+preserved. Existing Artifacts initialize with REST management disabled; no token
+is automatically upgraded to Editor. Normal migration is not restore.
+
+Retain the previous immutable image and a complete verified compatible pre-upgrade
+snapshot. Do not start 0.0.7 against schema 7: no downgrade exists. Recovery to old
+software requires stopped access and an explicitly chosen full schema-6 restore;
+later changes are lost. Restore invalidates sessions/tokens, so sign in again and
+consciously issue required replacement credentials. Publication does not deploy
+or migrate an existing installation automatically.

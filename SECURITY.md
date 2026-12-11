@@ -1,6 +1,39 @@
 # Security and operating requirements
 
-## Scope and current assessment
+## 0.0.8 assessment and time-limited owner acceptance
+
+Evaluated application version: `0.0.8` (database schema 7).
+Evaluated Debian binary inventory SHA-256: `84eb0fcccd55b8cc6122a2e07035dd95ea4ee0f954abb5d0727ae15322df2089`.
+
+Fresh official Debian/CISA and OSV checks on 2026-12-11 found the same 78 CVEs,
+14 additional tracker identifiers and 193 binary associations across 87 installed
+Debian packages as the earlier inventory: no newly matched advisory, no available
+fixed-version match and no exact match in CISA KEV catalog 2026.12.11. All 29 locked
+external Python packages were queried through OSV, with no reported matches.
+These are dated query results, not proof of vulnerability-free software.
+
+The new management surface stores bounded file bytes and parameterized metadata;
+it does not execute content, invoke native utilities or accept arbitrary SQL.
+The application-context reassessment retains 36 evidenced non-applicable entries,
+28 mitigated, 20 low residual risk and eight unknown findings. No material residual
+risk has been demonstrated in the reviewed service paths. Unknown findings remain
+open and no original advisory is removed. The existing per-entry inventory below
+remains relevant, but its previous owner acceptance is exclusively historical.
+
+**The project owner explicitly accepted the documented 0.0.8 residual risks,
+including the eight insufficiently assessed findings and Editor-token authority
+risks, through 2027-01-10 inclusive.** The existing review deadline is not extended.
+Decision: **RELEASE WITH EXPLICITLY ACCEPTED RESIDUAL RISKS.** This is a new explicit
+version-specific decision, not an inherited acceptance or a security guarantee.
+It is bound to the reviewed application, verified runtime inventory and the
+operating/reassessment conditions below. Changed inventory, new findings or failed
+checks require stopping for reassessment rather than assuming this decision applies.
+
+Deployment conditions apply equally to public-image consumers; a particular
+installation's network limits are additional protection only. Publication does
+not authorize or establish productive deployment. Unknown findings remain unresolved.
+
+## Historical 0.0.7 assessment and bounded owner acceptance
 
 Integrity 0.0.7 uses database schema 6. The distribution assessment dated
 2026-12-11 covers Python 3.14.11 Slim Trixie with the pinned base digest
@@ -38,6 +71,19 @@ Tracker, upstream advisories and CISA KEV information when evaluating a deployme
 
 Accepted Debian binary inventory SHA-256: `84eb0fcccd55b8cc6122a2e07035dd95ea4ee0f954abb5d0727ae15322df2089`.
 The release validator checks this inventory before publication.
+
+## Editor-token security boundary in 0.0.8
+
+Editor tokens can perform consequential domain actions only on REST-management-
+enabled Artifacts and within their originally issued/current effective grants.
+This includes publication, recommendation, withdrawal and logical deletion.
+Only Web Editors can change the Artifact gate; tokens cannot administer users,
+other tokens or their own management authorization. Keep standards write-protected,
+choose validity deliberately and revoke compromised credentials promptly.
+Agent instructions requesting human approval are not server-enforced approval
+workflows. Uploaded Skills/scripts are never executed. The documented Editor-token
+risks are included in the owner's bounded 0.0.8 acceptance; no general guarantee
+for arbitrary downstream use or changed deployment conditions is made.
 
 ## Required deployment conditions
 
