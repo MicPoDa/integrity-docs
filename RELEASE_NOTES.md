@@ -1,96 +1,80 @@
-# Integrity 0.0.7 — Release notes
+# Integrity 0.0.8
 
-Approved for publication on 2026-12-11. The verified published predecessor is
-0.0.3. Intermediate development versions are included in this consolidated change
-summary and are not assumed to have been public releases. Actual immutable image
-identities and publication checks are recorded separately after publication.
+Application **0.0.8**, database schema **7**. Previous published version: **0.0.7**.
+Publication does not automatically update an existing installation.
 
-## Included capabilities
+## External content management
 
-- Local user accounts, secure password/session login, independent Reader, Editor
-  and User Administration grants, account/password recovery and CSRF protection.
-- Artifact/Skill catalog, exact Version identities/labels and a responsive workspace
-  with breadcrumbs, dedicated detail views, file preview and integrated UTF-8 editor.
-- Multipart files as SQLite BLOBs, per-file exact-byte SHA-256, stored JSON Manifest
-  snapshots with independent fingerprints/revisions and explicit full integrity checks.
-- Draft publication with immutable published files/paths/labels, the approved
-  lifecycle transitions, explicit active-only recommendation and no version fallback.
-- Terminal logical deletion with internal identity/label reservation in the current
-  dataset; exact historical access for authorized archived Versions and no regular
-  delivery of withdrawn/deleted content.
-- Selective creation of an independent draft from a non-deleted Version of the same
-  Artifact, including withdrawn under Editor administration. Selected bytes are
-  verified; metadata/visibility/channels are optional, with atomic conflict handling.
-- Independently revocable Reader Access Tokens, own/admin management and read-only
-  external REST search, exact/recommended resolution, unchanged Manifest and verified
-  File download with public/protected visibility and per-Version channel controls.
-- Token-only REST whoami, separate Web-user session lookup, seven OpenAPI areas and
-  a complete HTTP/authentication/permission/CSRF inventory with safe client examples.
-- Persistent maintenance, daily structured logs, administrative CLI and coherent
-  verified backup/exclusive full restore with session/token invalidation.
+Editor Access Tokens include Reader within their original grant ceiling and current
+owner permissions. My Account defaults to Reader and offers Editor only to eligible
+users. Whoami reports token ID/name, effective Reader/Editor and expiry without owner
+identity. Credential format, hashing, lifecycle and restore invalidation are retained.
 
-## Data compatibility and upgrade
+The separate mandatory-Bearer `/rest/v1/management` API supports Artifact/Draft
+creation, selective Version copy, metadata and exact-byte file management, retained
+Manifests/integrity, explicit publication, lifecycle, recommendation, distribution
+and terminal logical deletion. Existing optimistic identity/hash/timestamp/source
+preconditions prevent silent overwrites. Withdrawn Versions may be copied server-side
+into a new Draft, but are not generally downloadable. Deleted content stays excluded.
 
-Application version is 0.0.7; SQLite schema version is 6. Version 0.0.3 had only the
-JSON instance record. Startup introduces the database while retaining that record's
-identity/bytes/timestamps. Supported existing schemas migrate through the numbered
-validated transactional forward steps, with a consistent pre-migration snapshot.
-Normal migration preserves users, credentials and domain data; it does not apply
-restore-only revocation. No automatic downgrade, repair or empty database replacement.
+Artifact-wide REST management protection is independent of per-Version distribution.
+Existing/Web-created Artifacts start protected; REST-created Artifacts are manageable.
+Only Web Editors can change that gate. Editor tokens cannot manage accounts, tokens
+or the gate. Disabled/inaccessible objects return generic 404. Ordinary delivery
+remains compatible and does not become an administrative bypass for Editor tokens.
 
-Stop the old application, retain its image/configuration and make a compatible
-verified backup before upgrade. Keep the same persistent data and independent log
-mounts. Older software cannot safely operate schema 6. Rollback requires compatible
-old software and a deliberately selected compatible data state; do not delete volumes.
+## Workspace and branding
 
-A complete restore replaces the dataset with the snapshot; subsequent additions,
-changes, deletions and reservations are lost. Restored Web sessions are invalidated
-and all restored Access Tokens revoked before readiness. Issue new client tokens.
-There is no partial/reparative restore or independent revocation/tombstone database.
+The shared public/protected header includes the supplied transparent Integrity logo
+and bundled 16/32/48 favicons, retaining the existing wordmark and green design.
+Editors may set/clear recommendation directly from active Version row menus through
+the existing explicit dialogs, immediately before the destructive action. Replacement
+identifies the previous recommendation; publication never changes it automatically.
+Responsive design, keyboard and browser touch-input simulation have been checked.
 
-## Operating and security requirements
+## Upgrade and operation
 
-Use supported Linux/amd64 Docker with writable persistent mounts for the configured
-non-root user, read-only root filesystem and controlled backend reachability.
-Regular authentication requires HTTPS, normally through an explicitly trusted
-TLS-terminating reverse proxy. The local HTTP exception is only for deliberately
-isolated tests. Secure/HttpOnly/host-only/SameSite cookies, exact Origin/CSRF checks
-and trusted proxy configuration remain required. Do not expose the backend freely.
+Schema 6 → 7 uses the next embedded Python migration, a verified prior snapshot and
+a single transactional change. One Artifact boolean and the existing token grant
+constraint are extended; previous users, sessions, Reader credentials, content,
+Manifests, lifecycle, recommendation and distribution are preserved. No existing
+Artifact is automatically management-enabled. No new runtime dependency is added.
 
-Never place credentials in URLs, logs or process arguments. Token secrets are shown
-once; client-visible token names should contain no confidential/personal information.
-Web Cookies and REST Bearer are not interchangeable. An explicitly invalid Bearer
-never falls back to anonymous access, even for public content.
+Retain a complete verified compatible pre-upgrade snapshot and old immutable image.
+No schema downgrade exists. Recovery to old software requires stopped access and
+an explicit full compatible restore; later changes are lost. Restore invalidates
+sessions/tokens, whereas normal migration preserves them. Trusted-origin backups
+remain required; hashes do not authenticate a malicious database.
 
-## Limits
+## Security and known limitations
 
-REST is read-only and issues Reader tokens only. MCP/OAuth, external storage,
-external writes, automatic Skill installation/execution and implicit latest/highest
-selection are not implemented. Markdown rendering and syntax highlighting are absent.
-Non-lossless text formats remain available through raw byte upload/download.
+Editor tokens are powerful credentials: authorized clients can publish and delete
+within all management-enabled Artifacts. There are no token-specific Artifact ACLs,
+new approval roles or server-enforced human-approval workflows. Keep standards
+management-disabled and issue/revoke credentials deliberately. HTTPS, controlled
+backend exposure, non-root, read-only root, drop ALL capabilities and
+no-new-privileges remain required.
 
-Checksums establish agreement with stored expectations, not authorship, safety or
-independent authenticity against privileged host/Docker administrators. Copies already
-downloaded cannot be recalled. Logical deletion is not secure erasure of SQLite pages
-or backups. The two documented upstream deprecation warnings remain visible and are
-scheduled for targeted follow-up; they are distinct from vulnerability findings.
+Current distribution evaluation retains 78 CVEs and 14 additional tracker entries,
+including eight insufficiently assessed findings. No matching available fixed
+version, exact current CISA KEV entry or OSV match for the locked Python packages
+was found. This is not a vulnerability-free claim. The owner explicitly accepts the documented 0.0.8 distribution and Editor-token
+risks through **2027-01-10 inclusive**, without extending the existing review
+deadline. The eight unknown findings remain unresolved.
+Public SECURITY.md provides the complete disclosure and operating conditions.
 
-The owner accepted the documented distribution risks until 2027-01-10. The
-assessment retains 78 CVEs and 14 tracker entries, including eight unresolved
-findings. No material risk was demonstrated in the evaluated service paths; this
-is not a vulnerability-free guarantee. SECURITY.md documents the complete inventory,
-required deployment conditions and reassessment triggers. Controlled internal
-networking is additional installation-specific mitigation, not a public-image
-guarantee. Production upgrade remains an explicit controlled operator operation.
+MCP, OAuth, Skill execution/automatic installation, external storage and complex
+policy/ACL systems remain unimplemented. Two existing upstream deprecation warnings
+remain documented; no broad dependency update or suppression was performed.
 
 ## Published immutable image
 
-Image: `ghcr.io/micpoda/integrity:0.0.7` (linux/amd64).
+Image: `ghcr.io/micpoda/integrity:0.0.8` (linux/amd64).
 
-Registry manifest: `sha256:4e2a3381db8480f61363ddee7ad66f636d9fa483ef6b0167197dd69ce68d5fe6`.
+Registry manifest: `sha256:2e5a019b0a3aeb59c213bb4082746cb8814d14057d0970eff06120d6b62bef56`.
 
-Image/config digest: `sha256:0d858dfe94ef80f3632be9d066c8105c3a199d67a3bcbcc611a84f1a8a841683`.
+Image/config digest: `sha256:de4160c69e5c2defc1ed6b181f0e3026a164c50a6983ee4b5c5ab7cc9ec88739`.
 
-Pinned reference: `ghcr.io/micpoda/integrity@sha256:4e2a3381db8480f61363ddee7ad66f636d9fa483ef6b0167197dd69ce68d5fe6`.
+Pinned reference: `ghcr.io/micpoda/integrity@sha256:2e5a019b0a3aeb59c213bb4082746cb8814d14057d0970eff06120d6b62bef56`.
 
 The same image passed release validation before publication. Publication does not itself establish productive adoption.
