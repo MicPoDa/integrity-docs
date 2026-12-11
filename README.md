@@ -1,210 +1,372 @@
 # Integrity
 
 Integrity is a slim service for centrally managing and providing versioned,
-verifiable skills across clients and agents.
+verifiable Skills across clients and agents. It provides protected
+Artifact/Skill workspaces, integrated text editing,
+files, JSON Manifests and explicit verified publication.
 
-## Available features
+## Availability and capabilities
 
-Version **0.0.3** is a technical preview: an informative, responsive web page,
-read-only health/version/status endpoints, generated OpenAPI and a persistent
-instance record. Skill/file management, login, publication, search, verified
-content downloads, application CLI and MCP integration are **not implemented yet**.
-No database or other application service is required by this version.
+Version **0.0.7** provides the capabilities below with database schema **6**.
+Use the immutable release digest for production; review the supplied security
+assessment and upgrade instructions before replacing an older installation.
 
-## Requirements
+The service provides an informational web page, public technical endpoints, OpenAPI and
+protected Web APIs,
+immutable instance identity, a local SQLite database (schema **6**, users,
+grants, sessions and draft content), embedded forward migrations, persistent
+maintenance, structured daily
+logging, an administrative CLI, verified backup/restore, local login, a
+protected account
+workspace, user administration and Artifact/Skill draft management.
 
-- Docker with Linux containers on `linux/amd64`; Compose is optional.
-- An available local TCP port; examples use `127.0.0.1:8080`.
-- Persistent storage accessible to the effective container user. A local Docker
-  named volume is the simplest option; initialization needs writable storage
-  supporting temporary files, hard links and atomic file creation.
-- Access to GHCR to download the image. No GitHub login is needed for this image.
+Reader Access Tokens and public/protected read-only /rest/v1 delivery are
+available
+in this release. Binding lifecycle transitions, explicit recommendation,
+exact historical access and terminal logical deletion are implemented. External
+writes, external file storage and MCP are not implemented. No ORM,
+extra runtime dependency or external service is introduced.
 
-Examples assume a POSIX shell and a local Docker Engine. They operate only on the
-named example resources. Choose different names/ports if these are already in use.
+## Requirements and local quick start
 
-## Quick start
+Use Linux Docker on linux/amd64, an available loopback port and effective writable
+persistent data/log mounts for the container's non-root numeric user (default
+1000:1000). The data filesystem needs file locks, temporary files, fsync, atomic
+rename and hard links. ACL/group access is acceptable; do not make data world-writable.
+Keep logs independently persistent. No Docker socket or privileged mode is needed.
 
 ```sh
 (
 set -eu
-trap 'result=$?; if [ "$result" -ne 0 ]; then printf "ERROR: Operation failed; inspect the preceding error.\n" >&2; fi' 0
-docker pull --platform linux/amd64 ghcr.io/micpoda/integrity:0.0.3@sha256:8959b020129387b5138a5f18ea1f13d1231f2023163d6f2fd25815011eba488d
+trap 'result=$?; if [ "$result" -ne 0 ]; then printf "ERROR: Local test instance startup failed.\n" >&2; fi' 0
 docker volume create integrity-demo-data
-docker run -d --name integrity-demo --platform linux/amd64 \
+docker volume create integrity-demo-logs
+docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --restart unless-stopped --read-only --cap-drop ALL \
-  --security-opt no-new-privileges:true \
-  --publish 127.0.0.1:8080:8000 \
+  --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
-  ghcr.io/micpoda/integrity:0.0.3@sha256:8959b020129387b5138a5f18ea1f13d1231f2023163d6f2fd25815011eba488d
-printf 'OK: Integrity started; open http://localhost:8080/ and check health.\n'
+  --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.0.7
+printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```
 
-Open <http://localhost:8080/>. The image listens on port `8000`; `8080` is the
-chosen host port. No hostname, TLS certificate or reverse proxy is required for
-local use. The digest fixes the exact downloaded image independently of its tag.
+Compose may express the same own service/image, two persistent mounts, loopback
+mapping and isolation. Pin the reviewed release manifest digest for regular operation; the version tag
+is convenient for the isolated quick start, not a substitute for immutable identity. The image's Docker health
+check tests liveness; `/ready` separately tests operating readiness.
 
-## Docker Compose
+## Configuration
 
-Use this **instead of** the `docker run` example. Save as `compose.yaml` in a new
-example directory; its separate named volume is retained across replacements.
+| Variable | Native default | Image default | Meaning |
+| --- | --- | --- | --- |
+| INTEGRITY_DATA_DIR | ./data | /var/lib/integrity | Instance, database and durable operating states |
+| INTEGRITY_LOG_LEVEL | INFO | INFO | DEBUG, INFO, WARNING, ERROR or CRITICAL |
+| INTEGRITY_LOG_DIR | ./logs | /var/log/integrity | Independent persistent log directory |
+| INTEGRITY_LOG_RETENTION_DAYS | 14 | 14 | UTC calendar dates retained; integer 1–36500 |
+| INTEGRITY_TRUSTED_PROXIES | empty | empty | Comma-separated trusted proxy IPs/CIDRs; no implicit trust |
+| INTEGRITY_LOCAL_HTTP | false | false | Explicit isolated HTTP development; production requires HTTPS |
+| INTEGRITY_SESSION_TTL_SECONDS | 28800 | 28800 | Absolute session lifetime, 60–604800 seconds |
+| INTEGRITY_MAX_FILE_BYTES | 10485760 | 10485760 | Maximum bytes per upload, up to 67108864 |
+| INTEGRITY_MAX_FILES_PER_VERSION | 100 | 100 | Maximum files per Version, up to 1000 |
+| INTEGRITY_MAX_VERSION_BYTES | 52428800 | 52428800 | Maximum Version bytes, up to 536870912 |
 
-```yaml
-services:
-  integrity:
-    image: ghcr.io/micpoda/integrity:0.0.3@sha256:8959b020129387b5138a5f18ea1f13d1231f2023163d6f2fd25815011eba488d
-    platform: linux/amd64
-    ports:
-      - "127.0.0.1:8080:8000"
-    volumes:
-      - integrity-data:/var/lib/integrity
-    read_only: true
-    cap_drop: [ALL]
-    security_opt: [no-new-privileges:true]
-    restart: unless-stopped
-volumes:
-  integrity-data:
-```
+Each accepted event is emitted once to `integrity-YYYY-MM-DD.log` and
+`integrity-YYYY-MM-DD.jsonl` with shared UTC timestamp, level and filter. Categories
+are usage/operations; actors are system, console, anonymous or stable user IDs.
+Network logs use the peer unless it is an explicitly trusted proxy. Uvicorn handles
+forwarded information only for configured proxy IPs/CIDRs; its separate access log
+is disabled. Routine health/readiness/status/static accesses are DEBUG. Readiness
+changes and relevant semantic auth/administration events remain visible. Host proxy logs remain their own infrastructure scope.
 
-```sh
-(
-set -eu
-trap 'result=$?; if [ "$result" -ne 0 ]; then printf "ERROR: Operation failed; inspect the preceding error.\n" >&2; fi' 0
-docker compose up -d --wait --wait-timeout 60 integrity
-printf 'OK: Integrity is healthy at http://localhost:8080/.\n'
-)
-```
+Processes serialize file output and retention with a local lock. Both daily formats
+are retained together; unrelated files are untouched. Output failures produce a
+bounded stderr diagnostic and prevent readiness; failed administrative logging
+refuses new mutating commands. Logs are not tamper-proof against host administrators.
 
-The image supplies its own health check; do not override it unnecessarily.
-
-## Configuration and persistent storage
-
-| Environment variable | Image default | Meaning |
-| --- | --- | --- |
-| `INTEGRITY_DATA_DIR` | `/var/lib/integrity` | Container path containing `instance.json`; mount persistent storage here. |
-| `INTEGRITY_LOG_LEVEL` | `INFO` | Application log level: `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL` (case-insensitive). |
-
-For example, set `INTEGRITY_LOG_LEVEL=DEBUG` with `docker run --env` or Compose
-`environment`. Neither variable is required when the image defaults are suitable.
-Logs go to standard streams; no persistent log directory is configured by this version.
-
-The image defaults to numeric **UID/GID `1000:1000`**, without root privileges.
-An empty named volume is initialized using the image directory's permissions.
-For a bind mount, supply an existing directory instead:
-`--mount type=bind,source=ABSOLUTE_DATA_DIRECTORY,target=/var/lib/integrity`.
-Replace the clearly marked placeholder with your actual directory.
-
-What matters is effective access, not a particular host username, group or mode.
-Initialization needs directory traversal/write access and the instance file must
-remain readable. Ownership, group access or ACLs can provide this. Docker `--user`
-(or Compose `user`) may select another non-root numeric UID/GID when it has access
-to the mounted data and installed application. It need not have a name inside the
-container. Preserve access to existing files when changing runtime identity.
-Do not use privileged mode, a Docker socket mount or broad world-write permissions.
-
-The instance record is created once at startup. Existing valid bytes, identifier
-and creation time are retained across restarts/replacements. HTTP never writes or
-repairs it. Invalid/unavailable startup storage causes an explicit startup failure.
-Do not delete the record to conceal a permission or storage error.
-
-## Interfaces and health
-
-All paths are relative to the same application address:
+## HTTP and maintenance
 
 | GET path | Meaning |
 | --- | --- |
-| `/` | Landing page and live status. |
-| `/health` | Liveness: `200` with `{"status":"ok"}` while the process responds. |
-| `/api/v1/version` | Application name and installed version. |
-| `/api/v1/status` | Read-only application/storage status; `503` if the persistent record becomes unavailable, invalid or changed. |
-| `/openapi.json` | Generated specification of the implemented API, without a manually maintained copy. |
-| `/static/styles.css`, `/static/app.js` | Local frontend assets. |
+| / | Informational page and technical foundation status |
+| /health | Process liveness: 200 with status ok |
+| /ready | 200 ready or 503 not_ready |
+| /api/v1/version | Installed application name/version |
+| /api/v1/status | Existing instance/status fields plus database, maintenance, ready and logging; 503 when not ready |
+| /openapi.json | Actual generated response specification |
 
-Open <http://localhost:8080/openapi.json> for the specification. A healthy process
-alone does not prove healthy storage: also check `/api/v1/status`. Interactive
-CDN-backed API documentation is disabled; the frontend uses no external assets.
+Static assets remain local. HTTP does not change `instance.json`, initialize a
+missing database, repair corruption or migrate schemas. Automatic migration occurs
+at application startup, under exclusive own operating access. During maintenance,
+landing/static/technical interfaces remain available; other application paths are
+blocked with 503. Manual and automatic reasons are independent and persistent.
+Disabling the manual flag never clears a data error or interrupted restore.
+Login is at `/login`; the authenticated workspace is `/app`. Protect production
+access with HTTPS and retain appropriate network restrictions. Regular readiness
+checks are cheap access/schema checks, not full database integrity proof.
 
-## Operations, update and rollback
+## Administrative CLI
 
-For the Docker example:
+`integrity` and `python -m integrity.cli` work from the installed package/image:
 
-```sh
-(
-set -eu
-trap 'result=$?; if [ "$result" -ne 0 ]; then printf "ERROR: Operation failed; inspect the preceding error.\n" >&2; fi' 0
-docker inspect --format '{{.State.Health.Status}}' integrity-demo
-docker logs --tail 100 integrity-demo
-printf 'OK: Health state and application logs retrieved.\n'
-)
+```text
+integrity --help
+integrity version
+integrity status
+integrity database check
+integrity maintenance status
+integrity maintenance on
+integrity maintenance off
+integrity backup create NEW_DIRECTORY
+integrity backup verify SNAPSHOT_DIRECTORY
+integrity backup restore SNAPSHOT_DIRECTORY [--replace]
 ```
 
-Use `docker stop integrity-demo`, `docker start integrity-demo` or
-`docker restart integrity-demo` for the chosen operation. For Compose use
-`docker compose stop integrity`, `docker compose start integrity` or
-`docker compose restart integrity`; logs are `docker compose logs --tail 100 integrity`.
-Restarting an existing container does not install a different image.
+Run against the intended data/log mounts with effective access. Version/help do
+not initialize storage. Status/check/verify never initialize, migrate or repair a
+database. Output is JSON, errors are nonzero (1 for operating failure, 2 for usage).
+A valid maintenance-status command succeeds even when maintenance is active.
 
-For an update, read the target version's compatibility information, back up data
-and configuration, retain the previous image/reference, pull the approved new
-version/digest and replace **only this application's** container with the same
-mount/configuration. In Compose, change only `image`, run `docker compose config
---quiet`, then `docker compose up -d --no-deps --wait --wait-timeout 60 integrity`.
-Check version, health, storage, API and web page afterwards. Keep published digests
-explicit; do not assume any other version is compatible or available.
+For an existing container the generic form is `docker exec integrity-demo integrity
+status` on one shell line. An independent one-shot container can run the same CLI
+with the same persistent mounts and an overridden entrypoint, without starting Web.
+Mutating commands require working event-log output. Restore requires the application
+stopped; its lifetime shared lease blocks conflicting exclusive operations.
 
-Rollback selects the retained previous image/digest and recreates the own container.
-Use `--pull never --no-build` when relying on a retained local image. Restore data
-only if required by that version's compatibility contract; never overwrite live
-data blindly. No unrelated container, historical host snapshot or service count
-is a precondition for Integrity. Do not remove persistent volumes during updates.
+## Data compatibility, update and rollback
+
+The existing `instance.json` bytes, UUID, creation time and mtime are preserved.
+Startup can introduce SQLite into a new instance or a stopped 0.0.3 installation.
+`foundation.json` records that introduction independently of the database; a later
+missing/corrupt database is an error, never a request to create an empty one.
+An interrupted introduction with a missing database also stops for recovery.
+
+Schema 3 adds Artifacts, draft Versions, Type 1 BLOB Files and Manifest revisions.
+Supported schemas migrate automatically; existing users/grants/sessions and JSON
+identity are preserved. Published migration modules remain unchanged.
+Application version and PRAGMA user_version are independent. Supported older
+schemas migrate forwards through numbered embedded Python modules with validated,
+transactional steps and a verified pre-migration snapshot. Newer/inconsistent
+schemas are not changed. Failed steps roll back; there is no automatic downgrade,
+repair, data restore or silent replacement.
+
+Before upgrading, stop the old application, back up data/configuration and
+retain
+the old image. Legacy versions do not honor the new maintenance/lease protocol.
+Although 0.0.3 can still read the retained JSON identity, it cannot operate or
+validate the database, maintenance or new backups. A software rollback is not a
+schema downgrade or full 0.0.7 operating rollback. For an exact pre-upgrade
+state,
+stop all application access, use a verified compatible pre-upgrade snapshot and
+review which newer state would be lost. Do not remove persistent volumes.
 
 ## Backup and recovery
 
-Version 0.0.3 stores only the immutable `instance.json` probe. Stop the own container
-for a conservative backup, preserve the complete data directory plus your Compose/
-environment configuration, and start it again. Keep backups private and verify a
-checksum. For the default named-volume Docker example, this uses the same published
-image and Python's standard library, without another utility image:
+`backup create` makes a new private directory with SQLite's backup API, the unchanged
+instance file, available foundation/maintenance state and `backup.json`. Metadata
+records producing application version, schema version, member sizes and SHA-256.
+Content BLOBs and stored Manifest revisions are included consistently. Logs have independent retention and are not part of
+this data snapshot. Back up deployment configuration/secrets separately through
+your existing infrastructure; no backup job or platform is changed here.
 
-```sh
-(
-  set -eu
-  umask 077
-  trap 'result=$?; if [ "$result" -ne 0 ]; then printf "ERROR: Backup failed; retain files and inspect.\n" >&2; fi' 0
-  test ! -e integrity-data-backup.tar
-  docker stop integrity-demo
-  docker run --rm --pull never --network none --read-only --cap-drop ALL \
-    --security-opt no-new-privileges:true \
-    --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity,readonly \
-    --entrypoint /opt/venv/bin/python \
-    ghcr.io/micpoda/integrity:0.0.3@sha256:8959b020129387b5138a5f18ea1f13d1231f2023163d6f2fd25815011eba488d \
-    -I -B -c 'import sys,tarfile; t=tarfile.open(fileobj=sys.stdout.buffer,mode="w|"); t.add("/var/lib/integrity",arcname="data"); t.close()' \
-    > integrity-data-backup.tar
-  sha256sum integrity-data-backup.tar
-  docker start integrity-demo
-  printf 'OK: Private data archive created and container started; check health.\n'
-)
+Verify before transfer and restore. Newer application/schema backups, corrupt,
+inconsistent, extra or symlinked members are refused. Checksums detect changes;
+they do not authenticate an untrusted source that can rewrite checksums too.
+
+Restore takes an exclusive lease and refuses a running application. `--replace`
+is necessary for existing state. A private offline preservation copy is saved under
+the data directory's `backups/before-restore-*` before overwrite, including corrupt
+bytes if needed; its `preservation.json` identifies evidence, not a valid data
+snapshot. Check capacity first. Data files are staged, rechecked, installed and
+validated. Interrupted restore retains automatic maintenance; there is no automatic
+restore of the preservation copy. Retain evidence and explicitly select a verified
+snapshot for controlled recovery. A legacy JSON-only snapshot needs the normal
+startup introduction before readiness. Restore invalidates all restored sessions,
+so a backup cannot reactivate previously ended logins. Backups contain confidential
+password hashes; keep directories private and encrypt external copies as appropriate.
+Only one web process uses a data directory.
+
+The extended manual and operator documentation is included under
+`/usr/share/integrity/` in newly built images. It is not served as another HTTP app.
+License: **MIT**, included at `/usr/share/integrity/LICENSE`.
+
+## Initial administrator and account operations
+
+After first Web startup, use a real interactive terminal:
+
+```text
+docker exec -it integrity-demo integrity user create admin --role user_admin
 ```
 
-For overridden runtime IDs, run the backup reader with equivalent effective read
-access. Preserve numeric owners/modes and verify a trusted backup in an isolated
-new directory/volume before a restore. Stop the application during restore, use a
-compatible image, restore configuration and data access, then verify instance
-identity/status. Never extract an untrusted archive over live data. The example
-archives data only; separately retain your deployment configuration and checksum.
+Enter the new password twice in the hidden prompt (15–128 characters). There are
+no default credentials and password arguments are forbidden. For isolated local
+HTTP the example explicitly enables INTEGRITY_LOCAL_HTTP; leave this false for
+production HTTPS. Open the [local sign-in page](http://localhost:8080/login)
+for the local example.
 
-## Security and limitations
+The shared CLI also provides user list/show/enable/disable/passwd and role
+list/assign/revoke. Use `integrity user --help` and `integrity role --help` for syntax.
+The local console can recover lost access by enabling an account, resetting its
+password or restoring user_admin. See the included docs/manual/accounts.md and docs/ops/cli.md.
+Production uses stdlib scrypt, persistent hashed random sessions, HttpOnly Secure
+SameSite=Strict cookies, CSRF validation and persistent login throttling. user_admin
+is independent of reader/editor; editor includes reader. Own password changes,
+administrative resets and deactivation invalidate sessions. Web prevents loss of
+the last active administrator; console is the trusted recovery exception.
 
-There is **no application authentication or authorization** in this preview.
-Keep access restricted to trusted users/networks. The default examples bind only
-to loopback. A reverse proxy is optional; if used, keep the backend private, apply
-appropriate network/access controls and terminate TLS for remote use. No particular
-proxy product, domain or certificate infrastructure is required.
+Version 0.0.5 cannot operate schema 3: preserve its image and a verified schema 2
+snapshot created with that older version before update. A rollback requires deliberately restoring a compatible
+pre-upgrade snapshot with all access stopped; later user changes would be lost.
 
-Planned file integrity checks use SHA-256 over exact bytes. Hash equality does not
-prove safe skill execution or authenticity against an administrator who can change
-both content and recorded fingerprints. There is no tamper-proof or audit-proof
-claim. Do not place credentials in URLs or share raw logs/configuration/backups.
+## Protected Artifact and Skill drafts
 
-License: **MIT**. The image includes the license at `/usr/share/integrity/LICENSE`.
+Open /app/artifacts with reader or editor permission. user_admin independently
+manages identities and does not imply content access. For a combined administrator
+and editor add `--role editor` when creating the account, or run
+`integrity role assign admin editor` against the intended data/log mounts.
+
+Create an Artifact of type skill or file, then an exact draft Version, supply its
+title/description, upload regular files and inspect the file list and SHA-256.
+Relative paths allow multipart Skills. Edit descriptions, tags or nested descriptive
+JSON; inspect current and historical Manifest revisions. Keyword search covers
+Artifact key and current draft title/description/tags using SQLite JSON functions.
+No extra runtime dependencies, template engine, search service or multipart parser.
+
+Keys are lowercase ASCII, 3–64 characters, with letters/digits/dot/underscore/hyphen.
+Labels are case-sensitive ASCII, 1–64 characters, also permitting plus. Both start
+alphanumeric and are fixed after creation; SemVer is optional. Deleting a draft
+removes its content from normal access and keeps its ID/label reserved. No undelete.
+
+Upload defaults are 10 MiB per file, 100 files and 50 MiB per Version. Limits apply
+to new uploads, including replacements; lowering limits does not block existing
+reads. Paths are NFC-normalized relative POSIX paths, at most 512 UTF-8 bytes,
+sixteen components of at most 128 bytes; no parent traversal, absolute/drive paths,
+backslashes, controls or component edge spaces. Normalized paths are unique.
+No symlink objects or archive extraction are supported; content is never executed.
+
+Each file stores exact bytes and SHA-256; verified downloads are attachments.
+Each relevant change with at least one file appends a stored JSON Manifest with
+its own revision, timestamp, actor and UTF-8 SHA-256. Format 1 includes Artifact/
+Version identities/key/type/label, title, description, tags, nested metadata and
+files (path, size, sha256). There is no aggregate content hash. Empty drafts have
+no current Manifest. Removing the last file retains explicitly historical snapshots
+and clears current; adding files continues revision numbering. File and Manifest
+changes share a transaction. Integrity errors block delivery without silent repair.
+
+Full database check, backup verification and restore validate BLOB fingerprints and
+Manifest references. Readiness remains a cheap schema/access check. Backups preserve
+Artifacts, Versions, files and Manifest history; restored sessions are invalidated.
+An older backup restores its earlier time point and can contain later-deleted drafts.
+See the delivered docs/manual/artifacts.md and docs/ops/backup-and-recovery.md.
+
+The existing 0.0.6 workspace foundation introduced schema 4, with three separate
+navigation
+levels and a UTF-8/LF text editor backed by the same file/Manifest services as
+uploads.
+Protected publication freezes files/paths/labels after a complete integrity
+check;
+Descriptive metadata can still create retained Manifest revisions. It does
+not
+make content public. Unknown/binary/BOM/CRLF files stay read-only in the editor
+and
+can be replaced through raw uploads. Older schema-3 code requires a pre-upgrade
+snapshot for rollback; no automatic downgrade. This is local release
+preparation,
+not an assertion that the public image or documentation has been updated.
+
+## Reader clients and REST delivery
+
+My Account / Access Tokens issues own Reader credentials for effective readers
+(including editors). The default is 90 days; a custom UTC expiry or explicitly
+unbounded validity can be selected. Copy the credential once and protect it;
+list,
+administrator and CLI views never return old secrets or verifiers. Separate
+clients
+use independently disableable/revocable tokens. User disable disables active
+tokens;
+re-enabling the user does not reactivate them. Password changes end Web sessions
+but do not revoke independent clients. Controlled restore revokes all restored
+tokens and sessions; reissue required client credentials afterward.
+
+Editors explicitly publish a verified version and enable REST in its
+Distribution
+settings. Defaults remain protected/Web-only; drafts never enter REST delivery.
+Public active/deprecated REST versions allow anonymous reads; protected ones require
+Authorization: Bearer followed by a valid Reader token. Explicit invalid
+credentials
+return 401 without Cookie/anonymous fallback; missing effective Reader returns
+403.
+Protected /api/v1 management uses Cookie/CSRF; technical status routes are anonymous. HTTPS is the
+normal
+transport; the explicit local HTTP setting remains limited to isolated testing.
+
+Exact GET paths are /rest/v1/auth/whoami, /rest/v1/artifacts (q/type/limit/offset),
+/rest/v1/artifacts/KEY/versions, /rest/v1/artifacts/KEY/recommended,
+/rest/v1/artifacts/KEY/versions/LABEL and its
+/manifest or /files?path=RELATIVE_PATH. Clients choose an exact label; there is
+no
+latest/highest/recommended fallback. File and stored Manifest bytes are verified
+and expose X-Integrity-SHA256; the Manifest also has X-Manifest-Revision.
+OpenAPI
+at /openapi.json describes actual responses and Bearer/public requirements.
+The packaged manual includes a self-contained Reader-token client guide.
+
+Administrative recovery adds integrity token list USERNAME, token disable
+TOKEN_ID,
+token revoke TOKEN_ID and token revoke-all USERNAME. No CLI secret issuance,
+external write REST, OAuth, MCP or new runtime dependency is introduced. Schema
+6
+requires compatible current code; downgrade requires preserved older code and
+compatible
+pre-upgrade data in a separate recovery target. No automatic reverse migration.
+
+## Selective Version creation in the local test instance
+
+The 0.0.7/schema-6 workspace can create an independent draft from a selected
+non-deleted Version of the same Artifact. Editors choose files, descriptive
+metadata and visibility/channels; selected bytes are verified and preserved.
+Withdrawn templates are explicitly administrative only: the source remains
+withdrawn, and the successor still requires normal review/publication. No source
+identities, recommendation, publication history or Manifest revisions are copied.
+
+## Client identity and lifecycle boundaries
+
+GET /rest/v1/auth/whoami reports only token ID/name, effective Reader and UTC
+expiry (null for unbounded), or an anonymous context without assigned roles.
+The owning user ID/name, secrets, verifiers and sessions are never returned.
+Token names are client-visible; avoid confidential/personal information in them.
+GET /api/v1/auth/session remains the interactive Web-user/CSRF lookup. Cookies
+never authenticate REST and Bearer never replaces a Web session. Responses are
+no-store. Successful authorized whoami uses the same five-minute Last Used At
+rule as successful content delivery.
+
+Several Versions may be active; only an explicit active recommendation is
+resolved, with no automatic fallback. Leaving active clears it atomically; later
+reactivation does not restore it. Reactivation needs a reason and full integrity.
+Archived is omitted from regular discovery and requires authenticated, authorized
+exact historical access. Withdrawn has no regular files/Manifest delivery;
+Editors may still use it as an administrative source for a new independent draft.
+Deleted is terminal and inaccessible, with its identity/label reserved in the
+current dataset. A complete restore replaces the entire dataset with snapshot
+state; later changes/deletions are lost. Restored sessions/tokens are invalidated.
+
+Regular operation requires HTTPS and explicitly trusted proxy addresses. Keep
+the HTTP backend bound to a controlled internal or loopback interface; never enable
+the local HTTP exception to compensate for an incorrect proxy configuration.
+
+## Security assessment and limitations
+
+The 2026-12-11 distribution assessment retains 78 CVEs and 14 additional tracker
+entries: 36 not applicable in the evaluated service context, 28 mitigated,
+20 with low residual risk and eight unknown findings. No material residual risk
+was demonstrated in that context; this is not a vulnerability-free guarantee.
+The owner's conditional acceptance expires on 2027-01-10 and does not automatically
+apply to other deployments or changed dependencies. Consult SECURITY.md supplied
+with the image and public documentation for the inventory and unresolved findings.
+
+Run non-root with read-only root, removed capabilities, no-new-privileges, HTTPS
+and controlled backend exposure. Keep only required persistent directories writable.
+Do not execute untrusted files/tools or restore untrusted databases. Internal network
+restrictions are additional deployment-specific protection, not an image guarantee.
+Keep the host/container runtime and image patched; reassess relevant fixes, active
+exploitation, unknown findings and changed deployment conditions immediately.
