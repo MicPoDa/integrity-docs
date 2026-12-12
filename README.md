@@ -7,7 +7,11 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Version **0.0.8** provides the capabilities below with database schema **7**.
+Release **0.1.2 / schema 7** retains independent backup storage and adds
+compact Version states/counts, bounded descriptions and owner expiry-only changes
+with accessible Token status/warning symbols and a separate content restore that
+preserves current credentials. Review the time-limited residual-risk acceptance in
+SECURITY.md before deployment. Publication does not update existing installations.
 Use the immutable release digest for production; review the supplied security
 assessment and upgrade instructions before replacing an older installation.
 
@@ -57,7 +61,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.0.8
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.1.2
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```
@@ -73,6 +77,7 @@ check tests liveness; `/ready` separately tests operating readiness.
 | --- | --- | --- | --- |
 | INTEGRITY_DATA_DIR | ./data | /var/lib/integrity | Instance, database and durable operating states |
 | INTEGRITY_LOG_LEVEL | INFO | INFO | DEBUG, INFO, WARNING, ERROR or CRITICAL |
+| INTEGRITY_BACKUP_DIR | <DATA_DIR>/backups | <DATA_DIR>/backups | Independent automatic backup/preservation directory (0.1.0) |
 | INTEGRITY_LOG_DIR | ./logs | /var/log/integrity | Independent persistent log directory |
 | INTEGRITY_LOG_RETENTION_DAYS | 14 | 14 | UTC calendar dates retained; integer 1–36500 |
 | INTEGRITY_TRUSTED_PROXIES | empty | empty | Comma-separated trusted proxy IPs/CIDRs; no implicit trust |
@@ -186,7 +191,7 @@ they do not authenticate an untrusted source that can rewrite checksums too.
 
 Restore takes an exclusive lease and refuses a running application. `--replace`
 is necessary for existing state. A private offline preservation copy is saved under
-the data directory's `backups/before-restore-*` before overwrite, including corrupt
+`INTEGRITY_BACKUP_DIR/before-restore-*` (default: `DATA_DIR/backups`) before overwrite, including corrupt
 bytes if needed; its `preservation.json` identifies evidence, not a valid data
 snapshot. Check capacity first. Data files are staged, rechecked, installed and
 validated. Interrupted restore retains automatic maintenance; there is no automatic
@@ -395,3 +400,15 @@ software requires stopped access and an explicitly chosen full schema-6 restore;
 later changes are lost. Restore invalidates sessions/tokens, so sign in again and
 consciously issue required replacement credentials. Publication does not deploy
 or migrate an existing installation automatically.
+
+## 0.1.2 content recovery
+
+The new trusted offline CLI operation `integrity backup restore-content SOURCE
+--replace` restores the complete content snapshot while retaining current users,
+passwords, roles, tokens (all current expiry/status data) and login limits. Web
+sessions are invalidated. Same-instance complete schema-7 source and valid current
+security are mandatory. Source-only credentials never become usable; current
+credentials missing from the source remain. Existing Artifact management settings
+stay current; restored-only Artifacts are externally management-disabled. Full
+`backup restore` is unchanged and still revokes restored tokens. Use the documented offline procedure and trusted sources; current security must
+remain valid. Review SECURITY.md before deployment.

@@ -1,5 +1,47 @@
 # Security and operating requirements
 
+## 0.1.2 assessment and explicit temporary owner acceptance
+
+Evaluated application version: `0.1.2` (database schema 7).
+Evaluated Debian binary inventory SHA-256: `84eb0fcccd55b8cc6122a2e07035dd95ea4ee0f954abb5d0727ae15322df2089`.
+
+Fresh official Debian/CISA and OSV checks on 2026-12-12 retain 87 installed Debian
+packages and match **79 CVEs, 14 additional tracker identifiers and 195 binary
+associations**. Existing findings are unchanged; glibc CVE-2026-148716 is newly
+matched. There is no matching supported Trixie fixed version, exact match in the
+retrieved CISA KEV catalog (2026.12.11), or reported OSV match for 29 queried locked
+external Python packages. These dated results do not prove absence of exploitation
+or unknown vulnerabilities. No finding was suppressed or removed.
+
+Current application-specific categories: 36 evidenced non-applicable, 28 mitigated,
+21 low residual risk, zero demonstrated material residual risk and eight unknown.
+The eight findings listed below remain unresolved. The project owner explicitly
+accepts these 0.1.2 risks, the existing Editor-token authority risks and the new
+glibc finding **through 2027-01-10 inclusive**. The pre-existing deadline is not
+extended. Decision: **RELEASE WITH EXPLICITLY ACCEPTED RESIDUAL RISKS**. This is a
+version-specific decision, not a vulnerability-free claim or general guarantee.
+
+The new glibc advisory concerns a possible process crash from crafted DNS responses
+when RES_NOAAAA is enabled. Upstream rates it CVSS 3.1 score 3.1 with availability
+impact and no confidentiality/integrity impact. Installed glibc is affected; the
+default tested container has no no-aaaa option and Integrity exposes no arbitrary
+outbound DNS lookup API. Do not configure RES_NOAAAA/no-aaaa, use controlled trusted
+DNS, and reassess on changed resolver use or exposure. Private-network restrictions
+are additional installation-specific protection, not assumed for public consumers.
+
+Owner expiry-only edits never revive expired/revoked Tokens or alter grants/secrets.
+The new offline restore-content command deliberately preserves current users,
+passwords, roles and all Token fields, including later expiry/revocations, while
+invalidating Web sessions. It requires valid current security and a trusted complete
+same-instance schema-7 snapshot. It is not corruption repair or untrusted import.
+The existing full restore continues to revoke restored Tokens. Review the content
+rollback, as historical publication/visibility may return. No uploaded content or
+backup code is executed.
+
+All operating and reassessment conditions below remain binding. Stop and reassess
+on new findings, supported fixes, active exploitation, inventory or exposure change,
+relaxed safeguards or expiry. Publication is separate from productive deployment.
+
 ## 0.0.8 assessment and time-limited owner acceptance
 
 Evaluated application version: `0.0.8` (database schema 7).
