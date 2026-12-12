@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "product": "Integrity Client",
+  "releases": [
+    {
+      "schema": 1,
+      "product": "Integrity Client",
+      "version": "0.1.0",
+      "tag": "client-v0.1.0",
+      "published_at": "2026-12-12",
+      "status": "published",
+      "source_commit": "40a0f248e0d763118376adcd779399a28f1624dc",
+      "wheel": "integrity_client-0.1.0-py3-none-any.whl",
+      "url": "https://github.com/MicPoDa/integrity-docs/releases/download/client-v0.1.0/integrity_client-0.1.0-py3-none-any.whl",
+      "sha256": "bd6b7ffed38a7fb785667c66c15d79d945487c5ff90ca3ed1caf5b1ca8b8d681",
+      "requires_python": ">=3.14",
+      "verified_platform": "Linux x86_64, CPython 3.14",
+      "notes": "https://github.com/MicPoDa/integrity-docs/releases/download/client-v0.1.0/RELEASE_NOTES.md",
+      "license": "MIT",
+      "bootstrap": "1.1.1"
+    }
+  ]
+}
