@@ -15,7 +15,7 @@ on Linux x86_64, CPython 3.14 with Codex CLI 0.177.3.
 | REST management | Verified | Automated 27 operations, conflicts, imports and denials |
 | Local lifecycle | Verified | Automated activation, recovery, rollback, withdrawal and upgrade |
 | Managed Mode mechanics | Verified | Real CLI discovery and sandbox reads. Synthetic launcher child |
-| Managed Mode model use | Expected compatible | Observed on 0.0.1 only. No model call for this wheel |
+| Managed Mode model use | Verified | Owner-run Linux workstation session on 2026-12-12. Five verified bindings, two skills applied with local references, clean exit. No support commitment |
 | Normal Mode local copies | Verified | Automated exact standalone snapshot checks |
 | Normal Mode live search in a restricted sandbox | Unknown | Network access may be denied |
 | Native conversation resume | Unknown | Outside client scope. Only bindings can be reused |

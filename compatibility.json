@@ -39,8 +39,8 @@
     ],
     [
       "Managed Mode model use",
-      "Expected compatible",
-      "Observed on 0.0.1 only. No model call for this wheel"
+      "Verified",
+      "Owner-run Linux workstation session on 2026-12-12. Five verified bindings, two skills applied with local references, clean exit. No support commitment"
     ],
     [
       "Normal Mode local copies",
