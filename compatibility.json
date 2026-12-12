@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "client": "0.1.0",
+  "server": "0.1.2",
+  "image": "ghcr.io/micpoda/integrity@sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8",
+  "wheel_sha256": "bd6b7ffed38a7fb785667c66c15d79d945487c5ff90ca3ed1caf5b1ca8b8d681",
+  "platform": "Linux x86_64, CPython 3.14",
+  "codex": "0.177.3",
+  "verified_on": "2026-12-12",
+  "contracts": {
+    "rest": "v1",
+    "manifest": 1,
+    "configuration": 1,
+    "registry": 1,
+    "cli_response": 1,
+    "sdk": "0.1.0"
+  },
+  "support": null,
+  "capabilities": [
+    [
+      "REST delivery",
+      "Verified",
+      "Automated isolated HTTPS, exact and recommended files and skills"
+    ],
+    [
+      "REST management",
+      "Verified",
+      "Automated 27 operations, conflicts, imports and denials"
+    ],
+    [
+      "Local lifecycle",
+      "Verified",
+      "Automated activation, recovery, rollback, withdrawal and upgrade"
+    ],
+    [
+      "Managed Mode mechanics",
+      "Verified",
+      "Real CLI discovery and sandbox reads. Synthetic launcher child"
+    ],
+    [
+      "Managed Mode model use",
+      "Expected compatible",
+      "Observed on 0.0.1 only. No model call for this wheel"
+    ],
+    [
+      "Normal Mode local copies",
+      "Verified",
+      "Automated exact standalone snapshot checks"
+    ],
+    [
+      "Normal Mode live search in a restricted sandbox",
+      "Unknown",
+      "Network access may be denied"
+    ],
+    [
+      "Native conversation resume",
+      "Unknown",
+      "Outside client scope. Only bindings can be reused"
+    ]
+  ]
+}
