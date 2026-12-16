@@ -2,9 +2,9 @@
   "schema": 1,
   "client": "0.1.1",
   "server": "0.2.0",
-  "image": "sha256:8e21c0e13d6bb00fbf1edf8497f29396dd1ab7f5b3ce8edb966ba5036868f806",
-  "image_kind": "Development image ID",
-  "platform_image_id": "sha256:8e21c0e13d6bb00fbf1edf8497f29396dd1ab7f5b3ce8edb966ba5036868f806",
+  "image": "ghcr.io/micpoda/integrity@sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883",
+  "image_kind": "Release manifest digest",
+  "platform_image_id": "sha256:86e131baf18889a57a213394241504515394c1efb218b803bc2b95c62c84e8ce",
   "wheel_sha256": "5a7dfd9b23107e628e12488365435d0fd3bf2a0d634e6f1554e85be6124577ed",
   "platform": "Linux x86_64, CPython 3.14",
   "codex": "0.178.0",
@@ -22,17 +22,17 @@
     [
       "Client-first rollout",
       "Verified",
-      "Same offline installation with 0.1.2 then 0.2.0 development, independent fixtures"
+      "Same offline installation with both released images and independent fixtures"
     ],
     [
       "Released server image",
-      "Unknown",
-      "Pending coordinated acceptance"
+      "Verified",
+      "Pinned linux/amd64 release, isolated HTTPS"
     ],
     [
       "Hosted validation",
       "Unknown",
-      "Development image tested locally only"
+      "Client pairing tested locally. Server CI passed separately"
     ],
     [
       "REST delivery",
@@ -90,7 +90,7 @@
         [
           "Client-first rollout",
           "Verified",
-          "Same offline installation with 0.1.2 then 0.2.0 development, independent fixtures"
+          "Same offline installation with both released images and independent fixtures"
         ],
         [
           "Released server image",

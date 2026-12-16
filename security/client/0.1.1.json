@@ -4,7 +4,7 @@
   "revision": 1,
   "review_date": "2026-12-16",
   "artifact": {
-    "status": "verified wheel",
+    "status": "published",
     "wheel_sha256": "5a7dfd9b23107e628e12488365435d0fd3bf2a0d634e6f1554e85be6124577ed"
   },
   "scope": "Linux x86_64, CPython 3.14. REST v1 CLI and SDK. No external runtime dependencies or MCP support.",
