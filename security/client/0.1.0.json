@@ -1,0 +1,22 @@
+{
+  "product": "client",
+  "version": "0.1.0",
+  "revision": 1,
+  "review_date": "2026-12-16",
+  "artifact": {
+    "status": "published",
+    "wheel_sha256": "bd6b7ffed38a7fb785667c66c15d79d945487c5ff90ca3ed1caf5b1ca8b8d681"
+  },
+  "scope": "Limited interoperability evidence only. Client dependencies and platforms have not been assessed in this report.",
+  "findings": [
+    {
+      "id": "import-policy",
+      "classification": "RISK",
+      "assessment": "observed",
+      "component": "directory import",
+      "peer": "Server 0.2.0 candidate",
+      "impact": "A failed import can leave a management-enabled Artifact and empty draft."
+    }
+  ],
+  "next_review": "2027-03-31"
+}

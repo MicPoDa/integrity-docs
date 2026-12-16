@@ -1,0 +1,1100 @@
+{
+  "product": "server",
+  "version": "0.1.2",
+  "revision": 1,
+  "review_date": "2026-12-16",
+  "artifact": {
+    "platform": "linux/amd64",
+    "manifest": "sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8",
+    "status": "published"
+  },
+  "scope": "Targeted native dependency review using the existing Debian inventory. No new general scan.",
+  "findings": [
+    {
+      "id": "CVE-2011-3374",
+      "component": "apt",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2011-3374",
+      "versions": [
+        "3.0.4"
+      ]
+    },
+    {
+      "id": "TEMP-0841856-B18BAF",
+      "component": "bash",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0841856-B18BAF",
+      "versions": [
+        "5.2.37-2"
+      ]
+    },
+    {
+      "id": "CVE-2022-0563",
+      "component": "util-linux",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2022-0563",
+      "versions": [
+        "2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-3184",
+      "component": "util-linux",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-3184",
+      "versions": [
+        "2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-76642",
+      "component": "util-linux",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-76642",
+      "versions": [
+        "2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-78408",
+      "component": "util-linux",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78408",
+      "versions": [
+        "2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-78409",
+      "component": "util-linux",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78409",
+      "versions": [
+        "2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-78410",
+      "component": "util-linux",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-78410",
+      "versions": [
+        "2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2017-18018",
+      "component": "coreutils",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2017-18018",
+      "versions": [
+        "9.7-3"
+      ]
+    },
+    {
+      "id": "CVE-2025-5278",
+      "component": "coreutils",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-5278",
+      "versions": [
+        "9.7-3"
+      ]
+    },
+    {
+      "id": "CVE-2026-56391",
+      "component": "coreutils",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-56391",
+      "versions": [
+        "9.7-3"
+      ]
+    },
+    {
+      "id": "CVE-2026-56392",
+      "component": "coreutils",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-56392",
+      "versions": [
+        "9.7-3"
+      ]
+    },
+    {
+      "id": "CVE-2026-102473",
+      "component": "dash",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-102473",
+      "versions": [
+        "0.5.12-12"
+      ]
+    },
+    {
+      "id": "CVE-2026-102474",
+      "component": "dash",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-102474",
+      "versions": [
+        "0.5.12-12"
+      ]
+    },
+    {
+      "id": "CVE-2026-53910",
+      "component": "diffutils",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-53910",
+      "versions": [
+        "1:3.10-4"
+      ]
+    },
+    {
+      "id": "CVE-2026-91094",
+      "component": "dpkg",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-91094",
+      "versions": [
+        "1.22.22"
+      ]
+    },
+    {
+      "id": "CVE-2026-102010",
+      "component": "gcc-14",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-102010",
+      "versions": [
+        "14.2.0-19"
+      ]
+    },
+    {
+      "id": "CVE-2026-114690",
+      "component": "gcc-14",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-114690",
+      "versions": [
+        "14.2.0-19"
+      ]
+    },
+    {
+      "id": "CVE-2026-114691",
+      "component": "gcc-14",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-114691",
+      "versions": [
+        "14.2.0-19"
+      ]
+    },
+    {
+      "id": "CVE-2026-115455",
+      "component": "gcc-14",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-115455",
+      "versions": [
+        "14.2.0-19"
+      ]
+    },
+    {
+      "id": "CVE-2026-115456",
+      "component": "gcc-14",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-115456",
+      "versions": [
+        "14.2.0-19"
+      ]
+    },
+    {
+      "id": "CVE-2026-125709",
+      "component": "gcc-14",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-125709",
+      "versions": [
+        "14.2.0-19"
+      ]
+    },
+    {
+      "id": "CVE-2026-95619",
+      "component": "gcc-14",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-95619",
+      "versions": [
+        "14.2.0-19"
+      ]
+    },
+    {
+      "id": "CVE-2026-54369",
+      "component": "acl",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-54369",
+      "versions": [
+        "2.3.2-2"
+      ]
+    },
+    {
+      "id": "CVE-2026-54370",
+      "component": "acl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-54370",
+      "versions": [
+        "2.3.2-2"
+      ]
+    },
+    {
+      "id": "CVE-2026-54371",
+      "component": "attr",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-54371",
+      "versions": [
+        "1:2.5.2-3"
+      ]
+    },
+    {
+      "id": "CVE-2026-42250",
+      "component": "bzip2",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-42250",
+      "versions": [
+        "1.0.8-6"
+      ]
+    },
+    {
+      "id": "CVE-2010-4756",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2010-4756",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2018-20796",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2018-20796",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2019-1010022",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2019-1010022",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2019-1010023",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2019-1010023",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2019-1010024",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2019-1010024",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2019-1010025",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2019-1010025",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2019-9192",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2019-9192",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2026-145112",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-145112",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2026-146837",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-146837",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2026-146838",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-146838",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "CVE-2026-148716",
+      "component": "glibc",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-148716",
+      "versions": [
+        "2.41-12+deb13u6"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-071C74",
+      "component": "xz-utils",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74",
+      "versions": [
+        "5.8.1-1+deb13u2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-6EAC3E",
+      "component": "xz-utils",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E",
+      "versions": [
+        "5.8.1-1+deb13u2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-BA0480",
+      "component": "xz-utils",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480",
+      "versions": [
+        "5.8.1-1+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2025-6141",
+      "component": "ncurses",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-6141",
+      "versions": [
+        "6.5+20250216-2"
+      ]
+    },
+    {
+      "id": "CVE-2025-69720",
+      "component": "ncurses",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-69720",
+      "versions": [
+        "6.5+20250216-2"
+      ]
+    },
+    {
+      "id": "CVE-2025-8941",
+      "component": "pam",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-8941",
+      "versions": [
+        "1.7.0-5"
+      ]
+    },
+    {
+      "id": "CVE-2026-137898",
+      "component": "pam",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-137898",
+      "versions": [
+        "1.7.0-5"
+      ]
+    },
+    {
+      "id": "CVE-2026-54411",
+      "component": "pam",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-54411",
+      "versions": [
+        "1.7.0-5"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-402D17",
+      "component": "libseccomp",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-402D17",
+      "versions": [
+        "2.6.0-2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-414660",
+      "component": "libseccomp",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-414660",
+      "versions": [
+        "2.6.0-2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-43231F",
+      "component": "libseccomp",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-43231F",
+      "versions": [
+        "2.6.0-2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-AE2C66",
+      "component": "libseccomp",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-AE2C66",
+      "versions": [
+        "2.6.0-2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-ED49F3",
+      "component": "libseccomp",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-ED49F3",
+      "versions": [
+        "2.6.0-2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-F88C7E",
+      "component": "libseccomp",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-F88C7E",
+      "versions": [
+        "2.6.0-2"
+      ]
+    },
+    {
+      "id": "TEMP-0000000-FCA4C0",
+      "component": "libseccomp",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0000000-FCA4C0",
+      "versions": [
+        "2.6.0-2"
+      ]
+    },
+    {
+      "id": "CVE-2021-45346",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2021-45346",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2025-70873",
+      "component": "sqlite3",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2025-70873",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119371",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119371",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119372",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119372",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119373",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119373",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119374",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119374",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119375",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119375",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119376",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119376",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119377",
+      "component": "sqlite3",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119377",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119378",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119378",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119379",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119379",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119586",
+      "component": "sqlite3",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119586",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-119591",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-119591",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-145576",
+      "component": "sqlite3",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-145576",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-145577",
+      "component": "sqlite3",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-145577",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-50812",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-50812",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-50813",
+      "component": "sqlite3",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-50813",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "id": "CVE-2026-121481",
+      "component": "openssl",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-121481",
+      "versions": [
+        "3.5.10-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-95690",
+      "component": "openssl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-95690",
+      "versions": [
+        "3.5.10-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2013-4392",
+      "component": "systemd",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2013-4392",
+      "versions": [
+        "257.13-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2023-31437",
+      "component": "systemd",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2023-31437",
+      "versions": [
+        "257.13-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2023-31438",
+      "component": "systemd",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2023-31438",
+      "versions": [
+        "257.13-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2023-31439",
+      "component": "systemd",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2023-31439",
+      "versions": [
+        "257.13-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-15059",
+      "component": "systemd",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-15059",
+      "versions": [
+        "257.13-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-16742",
+      "component": "systemd",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-16742",
+      "versions": [
+        "257.13-1~deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2007-5686",
+      "component": "shadow",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2007-5686",
+      "versions": [
+        "1:4.17.4-2+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2024-56433",
+      "component": "shadow",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2024-56433",
+      "versions": [
+        "1:4.17.4-2+deb13u1"
+      ]
+    },
+    {
+      "id": "TEMP-0628843-DBAD28",
+      "component": "shadow",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28",
+      "versions": [
+        "1:4.17.4-2+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2011-4116",
+      "component": "perl",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2011-4116",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-139841",
+      "component": "perl",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-139841",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-139842",
+      "component": "perl",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-139842",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-139843",
+      "component": "perl",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-139843",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-139845",
+      "component": "perl",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-139845",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-148636",
+      "component": "perl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-148636",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-151128",
+      "component": "perl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151128",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-151129",
+      "component": "perl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-151129",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-15534",
+      "component": "perl",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-15534",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-40558",
+      "component": "perl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-40558",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-82560",
+      "component": "perl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-82560",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "CVE-2026-9538",
+      "component": "perl",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-9538",
+      "versions": [
+        "5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "id": "TEMP-0517018-A83CE6",
+      "component": "sysvinit",
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0517018-A83CE6",
+      "versions": [
+        "3.14-4"
+      ]
+    },
+    {
+      "id": "CVE-2005-2541",
+      "component": "tar",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2005-2541",
+      "versions": [
+        "1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "id": "CVE-2026-18477",
+      "component": "tar",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-18477",
+      "versions": [
+        "1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "id": "CVE-2026-18508",
+      "component": "tar",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-18508",
+      "versions": [
+        "1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "id": "CVE-2026-5704",
+      "component": "tar",
+      "classification": "RISK",
+      "assessment": "low_residual",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-5704",
+      "versions": [
+        "1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "id": "TEMP-0290435-0B57B5",
+      "component": "tar",
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "source": "https://security-tracker.debian.org/tracker/TEMP-0290435-0B57B5",
+      "versions": [
+        "1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "id": "CVE-2026-150246",
+      "component": "shadow",
+      "classification": "RISK",
+      "assessment": "affected_package",
+      "fixed_in": "1:4.17.5-0+deb13u1",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-150246",
+      "versions": [
+        "1:4.17.4-2+deb13u1"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "RawValue map conversion may bypass validation.",
+      "fixed_in": "1.0.157",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0649.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Value deserialization may exhaust the stack.",
+      "fixed_in": "1.0.157",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0650.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Boolean map keys may produce an invalid UTF-8 diagnostic.",
+      "fixed_in": "1.0.156",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0659.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "component": "url 2.5.8",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Nested URL origin calculation may exhaust the stack.",
+      "fixed_in": "2.5.9",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0592.html"
+    },
+    {
+      "id": "GHSA-x75f-6hch-vwvj",
+      "component": "libffi",
+      "versions": [
+        "3.4.8-2"
+      ],
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "impact": "Misaligned callback arguments may crash a native handler.",
+      "fixed_in": "3.8.3",
+      "source": "https://github.com/libffi/libffi/security/advisories/GHSA-x75f-6hch-vwvj"
+    },
+    {
+      "id": "GHSA-rwpw-56v4-44r3",
+      "component": "libffi",
+      "versions": [
+        "3.4.8-2"
+      ],
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "impact": "Over-aligned structures may corrupt stack memory.",
+      "fixed_in": "3.8.2",
+      "source": "https://github.com/libffi/libffi/security/advisories/GHSA-rwpw-56v4-44r3"
+    },
+    {
+      "id": "GHSA-qpm4-52vm-3xff",
+      "component": "libffi",
+      "versions": [
+        "3.4.8-2"
+      ],
+      "classification": "RISK",
+      "assessment": "mitigated",
+      "impact": "Structure size overflow may corrupt stack memory.",
+      "fixed_in": "3.8.2",
+      "source": "https://github.com/libffi/libffi/security/advisories/GHSA-qpm4-52vm-3xff"
+    },
+    {
+      "id": "GHSA-5pc3-hr6f-q3mm",
+      "component": "libffi",
+      "versions": [
+        "3.4.8-2"
+      ],
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "impact": "Vector arguments may cause an invalid write. Vector support first appeared in 3.8.0.",
+      "fixed_in": "3.8.1",
+      "source": "https://github.com/libffi/libffi/security/advisories/GHSA-5pc3-hr6f-q3mm"
+    }
+  ],
+  "next_review": "2027-03-31"
+}

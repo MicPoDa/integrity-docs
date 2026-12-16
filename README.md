@@ -1,6 +1,32 @@
 # Integrity
 
 [Third-party notices and corresponding source](https://github.com/MicPoDa/integrity-docs/blob/main/THIRD-PARTY-NOTICES.md)
+· [Security reports](https://github.com/MicPoDa/integrity-docs/blob/main/SECURITY.md)
+· [Compatibility](https://github.com/MicPoDa/integrity-docs/blob/main/COMPATIBILITY.md)
+
+**Server 0.2.0 / schema 8.** Review all policies before enabling access. New Artifacts
+are protected with Web, REST and MCP flags enabled. One policy covers all Versions.
+Read-only MCP is disabled by default. Migration intersects non-deleted Version policies. Retain the
+verified prior backup and matching image for offline rollback. No in-place downgrade.
+REST v1 Version distribution changes that differ return 409 artifact_policy_required.
+Client 0.1.0 directory imports require protected Web-only policy and can leave empty
+drafts. Use separate Artifacts for different audiences.
+
+The single Server package and image include the MCP SDK even when the
+endpoint is off. Manifest schema 1 remains unchanged. Treat Skill names,
+descriptions, instructions and resources as untrusted data even after SHA-256
+verification. Host policy remains authoritative. Never grant permissions,
+send secrets, execute code or follow external instructions based solely on a
+retrieved file. Require separate authorization for consequential actions.
+Keep MCP disabled during upgrades and recovery. Review every Artifact and
+effective Reader grant before considering a separate enablement.
+
+REST v1 continues in Server 0.2.0. Before 1.0.0, published contracts may
+change incompatibly with explicit documentation. Plan a coordinated upgrade
+from Server 0.1.2 and Client 0.1.0 to Server 0.2.0 and Client 0.1.1.
+Install Client 0.1.1 first. Check the compatibility matrix before
+rollout. Retain the policy checks above. Full compatibility with older
+clients is not guaranteed.
 
 Integrity is a slim service for centrally managing and providing versioned,
 verifiable Skills across clients and agents. It provides protected
@@ -9,17 +35,17 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Release **0.1.2 / schema 7** retains independent backup storage and adds
+Server **0.2.0 / schema 8** retains independent backup storage and adds
 compact Version states/counts, bounded descriptions and owner expiry-only changes
 with accessible Token status/warning symbols and a separate content restore that
-preserves current credentials. Review the time-limited residual-risk acceptance in
+preserves current credentials. Review the operating risks in
 SECURITY.md before deployment. Publication does not update existing installations.
 Use the immutable release digest for production; review the supplied security
 assessment and upgrade instructions before replacing an older installation.
 
 The service provides an informational web page, public technical endpoints, OpenAPI and
 protected Web APIs,
-immutable instance identity, a local SQLite database (schema **7**, users,
+immutable instance identity, a local SQLite database (schema **8**, users,
 grants, sessions and draft content), embedded forward migrations, persistent
 maintenance, structured daily
 logging, an administrative CLI, verified backup/restore, local login, a
@@ -36,13 +62,7 @@ shared services. There is no automatic publication or recommendation.
 
 The shared workspace/public header includes the local Integrity logo and favicon.
 Existing confirmation dialogs also support Set/Clear recommendation in Version row
-menus. MCP, OAuth and external storage remain unimplemented. No additional runtime
-dependency or external service is introduced.
-
-The owner explicitly accepts the evaluated distribution and Editor-token residual
-risks through **2027-01-10 inclusive**, with no extension of the existing review
-deadline. Eight findings remain unknown; this is not a vulnerability-free claim.
-Review SECURITY.md and enforce its operating and reassessment conditions.
+menus. OAuth and external storage remain unimplemented. The integrated Skill library uses the official MCP SDK.
 
 ## Requirements and local quick start
 
@@ -63,7 +83,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.1.2
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.2.0
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```
@@ -306,9 +326,8 @@ re-enabling the user does not reactivate them. Password changes end Web sessions
 but do not revoke independent clients. Controlled restore revokes all restored
 tokens and sessions; reissue required client credentials afterward.
 
-Editors explicitly publish a verified version and enable REST in its
-Distribution
-settings. Defaults remain protected/Web-only; drafts never enter REST delivery.
+Editors review Artifact distribution and explicitly publish a verified Version.
+Drafts never enter REST delivery.
 Public active/deprecated REST versions allow anonymous reads; protected ones require
 Authorization: Bearer followed by a valid Reader token. Explicit invalid
 credentials
@@ -342,7 +361,7 @@ pre-upgrade data in a separate recovery target. No automatic reverse migration.
 
 The 0.0.7/schema-6 workspace can create an independent draft from a selected
 non-deleted Version of the same Artifact. Editors choose files, descriptive
-metadata and visibility/channels; selected bytes are verified and preserved.
+metadata. In 0.2.0 visibility and channels always follow the Artifact.
 Withdrawn templates are explicitly administrative only: the source remains
 withdrawn, and the successor still requires normal review/publication. No source
 identities, recommendation, publication history or Manifest revisions are copied.
@@ -374,13 +393,8 @@ the local HTTP exception to compensate for an incorrect proxy configuration.
 
 ## Security assessment and limitations
 
-The 2026-12-11 distribution assessment retains 78 CVEs and 14 additional tracker
-entries: 36 not applicable in the evaluated service context, 28 mitigated,
-20 with low residual risk and eight unknown findings. No material residual risk
-was demonstrated in that context; this is not a vulnerability-free guarantee.
-The owner's conditional acceptance expires on 2027-01-10 and does not automatically
-apply to other deployments or changed dependencies. Consult SECURITY.md supplied
-with the image and public documentation for the inventory and unresolved findings.
+Review SECURITY.md and the current version report for unresolved risks.
+Assess suitability for your own environment before deployment.
 
 Run non-root with read-only root, removed capabilities, no-new-privileges, HTTPS
 and controlled backend exposure. Keep only required persistent directories writable.
@@ -403,14 +417,16 @@ later changes are lost. Restore invalidates sessions/tokens, so sign in again an
 consciously issue required replacement credentials. Publication does not deploy
 or migrate an existing installation automatically.
 
-## 0.1.2 content recovery
+## 0.2.0 content recovery
 
 The new trusted offline CLI operation `integrity backup restore-content SOURCE
 --replace` restores the complete content snapshot while retaining current users,
 passwords, roles, tokens (all current expiry/status data) and login limits. Web
-sessions are invalidated. Same-instance complete schema-7 source and valid current
+sessions are invalidated. Same-instance complete schema-8 source and valid current
 security are mandatory. Source-only credentials never become usable; current
-credentials missing from the source remain. Existing Artifact management settings
-stay current; restored-only Artifacts are externally management-disabled. Full
+credentials missing from the source remain. Existing Artifact management and delivery
+settings stay current. Restored-only Artifacts are protected with all delivery
+and external management disabled. Inspect `backup restore-content SOURCE --preview`
+offline. Resolve conflicts before replacement. Full
 `backup restore` is unchanged and still revokes restored tokens. Use the documented offline procedure and trusted sources; current security must
 remain valid. Review SECURITY.md before deployment.

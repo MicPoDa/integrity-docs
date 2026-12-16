@@ -307,7 +307,7 @@ integrity-client remote import ./sample --key example-skill --version one \
 
 Login requires hidden terminal entry and verifies effective Reader plus Editor.
 Other operations accept --non-interactive. Review the plan before repeating
-without --dry-run. Select each regular file once with --include. There is no
+with --confirm and the reviewed confirmation in place of --dry-run. Select each regular file once with --include. There is no
 directory expansion. Use --type file for a generic artifact. For a skill,
 include nonempty UTF-8 SKILL.md. The title is the initial descriptive field.
 Use metadata for further fields. No file executes. Hidden paths, link traversal,
@@ -317,11 +317,81 @@ component and 512 bytes overall. Client download ceilings and server limits
 both apply. Review hashes even after a successful plan. Execution plans again,
 checks file identity and bytes again, then compares inventory and server integrity.
 
-Without --create-artifact an accessible matching artifact is required. A 404
-can mean hidden. Explicit creation cannot unlock an existing key. New drafts
-remain protected and web-only. To resume, inspect version and files, supply
---draft-id with the same title and complete selection. Only a matching draft
-and byte-identical subset may be extended. No overwrite or automatic publication.
+Use --create-artifact only for a new key. This is create-only. Omit it
+for an existing parent and for resume. A 404 can mean hidden. Stop and
+resolve identity and access separately. Inspect the private import journal
+and compare the origin, key, type, IDs, title, policy, siblings and hashes.
+Use --draft-id and the same title and complete selection with --dry-run to
+reconcile a partial draft. Confirm only a matching byte-identical subset.
+If only the parent exists, review a new draft plan under that exact parent.
+An observed ID after a lost response needs independent review. No automatic
+overwrite, replay, policy adjustment, deletion or publication.
+
+### Migrating Editor automation from 0.1.0
+
+Client 0.1.1 can run with Server 0.1.2 before a coordinated server
+upgrade. Keep the Version policy workflow there. Check anonymous OpenAPI
+access and update Editor jobs before switching clients. Reader commands
+and local package workflows need no new confirmation.
+
+| Action | Required change |
+| --- | --- |
+| create-artifact, create-version, copy-version, import (including resume) | Add a reviewed dry run and explicit confirmation on both servers |
+| publish, lifecycle, recommend, clear-recommendation, distribution, delete-version | Keep confirmation and regenerate plans with the new client |
+| replace-policy | Only on 0.2.0. Review sibling exposure and future scope in addition to the expected ID and policy |
+
+1. Use `--json --non-interactive remote ACTION` with the intended inputs and
+   `--dry-run`. Require exit 0, schema 1 and ok true. Protect the entire
+   plan from disclosure and modification. Keep stderr separate from JSON.
+2. Review the origin, Editor identity, action, policy model, target IDs,
+   effective visibility and channels, requested scope and selected inventory
+   where applicable. Require approval of that exact plan. Never pipe a
+   freshly generated fingerprint straight into a write.
+3. Repeat with the same inputs and replace `--dry-run` with `--confirm`
+   followed by the approved `data.confirmation`. For the SDK, replace
+   `dry_run=True` with `confirm=plan["confirmation"]`. Non-interactive
+   mode preserves these checks. A fingerprint has no expiry or independent
+   approval authority. Discard plans when the client or server changes.
+4. Stop on failure. For `confirmation_required` (exit 2) or `conflict`
+   (exit 6), inspect current state before a new review. A conflict can
+   follow a committed write. For `unknown_outcome` (exit 5), reconcile
+   IDs and hashes first. Check `error.details.import_progress` when present.
+   Never auto-retry, downgrade policy or reissue a failed create as an update.
+
+### Select and review delivery policy
+
+Editor writes require anonymous HTTPS GET of /openapi.json at the configured
+base. The client checks the advertised version and REST v1 management routes
+before writing. Unknown or inconsistent contracts block writes. Reader
+delivery has no discovery requirement. Inspect policy_model in the plan.
+
+- Server 0.1.2 uses Version policy. New drafts default to protected and Web
+  only. Use distribution on the selected Version. Copy fields govern inheritance.
+- Server 0.2.0 uses Artifact policy. New parents default to protected with
+  web, rest and mcp selected. Selection does not start a service. Drafts
+  inherit even public or all-off settings. Management access remains separate.
+  Version distribution accepts only an equal assertion. A difference returns
+  conflict with artifact_policy_required. Never change siblings to fix an import.
+
+Read the parent with `integrity-client --json remote policy --key example-skill`.
+For a reviewed change use the returned artifact_id as expected_artifact_id,
+both old fields under expected, and the complete desired tuple at top level.
+The following synthetic body restricts a newly created parent to Web and REST.
+
+```json
+{
+  "expected_artifact_id": "replace-with-reviewed-id",
+  "expected": {"visibility": "protected", "channels": ["web", "rest", "mcp"]},
+  "confirm_all_versions": true,
+  "visibility": "protected",
+  "channels": ["web", "rest"]
+}
+```
+
+Run `integrity-client --json remote replace-policy --key example-skill --body policy.json --dry-run`.
+Review every listed Version and the impact on future Versions. An empty
+channels list disables every delivery channel. The server compares ID and
+old policy atomically. Re-read after conflict. Never reuse a stale plan.
 
 ### Operation arguments
 
@@ -339,10 +409,12 @@ server input objects. Never put credentials into these files.
 | publish | expected_manifest_sha256 and optional reason |
 | lifecycle | status, applicable reason and expected_manifest_sha256 for activation |
 | distribution | visibility and channels |
+| replace-policy | expected_artifact_id, expected, confirm_all_versions, visibility and channels |
 
-Only select trusted copy fields. Explicitly exclude visibility and channels
-from copy_fields to avoid inheriting distribution. A copied withdrawn source
-remains withdrawn. Use --source-id with copy-source, --revision with revision,
+Review the complete copy source and selected IDs. On 0.2.0 include both
+visibility and channels in copy_fields or omit the array to copy all fields.
+Partial policy resets are refused. Copy creates a draft and leaves the
+source status unchanged. Use --source-id with copy-source, --revision with revision,
 --path for a file and --input for add or replace. Both replace and remove-file
 require --expected-file-id and --expected-sha256. Content writes verified draft
 bytes exclusively to a new --output filename in the current directory.
@@ -355,7 +427,8 @@ integrity-client --json remote publish --key example-skill --version one \
 integrity-client remote logout
 ```
 
-For publish, lifecycle (including withdrawal), delete-version, recommend,
+For create-artifact, create-version, copy-version, import, replace-policy,
+publish, lifecycle (including withdrawal), delete-version, recommend,
 clear-recommendation and distribution, inspect the plan, then replace
 --dry-run with --confirm followed by its exact confirmation fingerprint.
 Every request rechecks server access. Review the parent recommendation too.

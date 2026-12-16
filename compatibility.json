@@ -1,61 +1,217 @@
 {
   "schema": 1,
-  "client": "0.1.0",
-  "server": "0.1.2",
-  "image": "ghcr.io/micpoda/integrity@sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8",
-  "wheel_sha256": "bd6b7ffed38a7fb785667c66c15d79d945487c5ff90ca3ed1caf5b1ca8b8d681",
+  "client": "0.1.1",
+  "server": "0.2.0",
+  "image": "sha256:8e21c0e13d6bb00fbf1edf8497f29396dd1ab7f5b3ce8edb966ba5036868f806",
+  "image_kind": "Development image ID",
+  "platform_image_id": "sha256:8e21c0e13d6bb00fbf1edf8497f29396dd1ab7f5b3ce8edb966ba5036868f806",
+  "wheel_sha256": "5a7dfd9b23107e628e12488365435d0fd3bf2a0d634e6f1554e85be6124577ed",
   "platform": "Linux x86_64, CPython 3.14",
-  "codex": "0.177.3",
-  "verified_on": "2026-12-12",
+  "codex": "0.178.0",
+  "verified_on": "2026-12-16",
+  "support": null,
   "contracts": {
     "rest": "v1",
     "manifest": 1,
     "configuration": 1,
     "registry": 1,
     "cli_response": 1,
-    "sdk": "0.1.0"
+    "sdk": "0.1.1"
   },
-  "support": null,
   "capabilities": [
+    [
+      "Client-first rollout",
+      "Verified",
+      "Same offline installation with 0.1.2 then 0.2.0 development, independent fixtures"
+    ],
+    [
+      "Released server image",
+      "Unknown",
+      "Pending coordinated acceptance"
+    ],
+    [
+      "Hosted validation",
+      "Unknown",
+      "Development image tested locally only"
+    ],
     [
       "REST delivery",
       "Verified",
-      "Automated isolated HTTPS, exact and recommended files and skills"
+      "Isolated HTTPS, exact and recommended downloads"
     ],
     [
       "REST management",
       "Verified",
-      "Automated 27 operations, conflicts, imports and denials"
+      "29 routes, Reader denial, Editor imports and recovery"
+    ],
+    [
+      "Policy",
+      "Verified",
+      "Artifact GET and guarded PUT, sibling projection and stale writer"
     ],
     [
       "Local lifecycle",
       "Verified",
-      "Automated activation, recovery, rollback, withdrawal and upgrade"
+      "Registry, rollback, withdrawal and upgrade"
     ],
     [
       "Managed Mode mechanics",
       "Verified",
-      "Real CLI discovery and sandbox reads. Synthetic launcher child"
+      "Native discovery and sandbox reads, simulated launcher child"
     ],
     [
-      "Managed Mode model use",
-      "Verified",
-      "Owner-run Linux workstation session on 2026-12-12. Five verified bindings, two skills applied with local references, clean exit. No support commitment"
-    ],
-    [
-      "Normal Mode local copies",
-      "Verified",
-      "Automated exact standalone snapshot checks"
-    ],
-    [
-      "Normal Mode live search in a restricted sandbox",
+      "Live model and restricted live search",
       "Unknown",
-      "Network access may be denied"
-    ],
-    [
-      "Native conversation resume",
-      "Unknown",
-      "Outside client scope. Only bindings can be reused"
+      "No conversation or productive access"
     ]
-  ]
+  ],
+  "additional_pairs": [
+    {
+      "schema": 1,
+      "client": "0.1.1",
+      "server": "0.1.2",
+      "image": "ghcr.io/micpoda/integrity@sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8",
+      "image_kind": "Release manifest digest",
+      "platform_image_id": "sha256:42260b10cc417cb79e7292cd7f9fb298f104b9a6238d16623fd4f182bc242308",
+      "wheel_sha256": "5a7dfd9b23107e628e12488365435d0fd3bf2a0d634e6f1554e85be6124577ed",
+      "platform": "Linux x86_64, CPython 3.14",
+      "codex": "0.178.0",
+      "verified_on": "2026-12-16",
+      "support": null,
+      "contracts": {
+        "rest": "v1",
+        "manifest": 1,
+        "configuration": 1,
+        "registry": 1,
+        "cli_response": 1,
+        "sdk": "0.1.1"
+      },
+      "capabilities": [
+        [
+          "Client-first rollout",
+          "Verified",
+          "Same offline installation with 0.1.2 then 0.2.0 development, independent fixtures"
+        ],
+        [
+          "Released server image",
+          "Verified",
+          "Pinned linux/amd64 release"
+        ],
+        [
+          "Hosted validation",
+          "Verified",
+          "Linux release fixture, independent wheel digest and 27 management routes"
+        ],
+        [
+          "REST delivery",
+          "Verified",
+          "Isolated HTTPS, exact and recommended downloads"
+        ],
+        [
+          "REST management",
+          "Verified",
+          "27 routes, Reader denial, Editor imports and recovery"
+        ],
+        [
+          "Policy",
+          "Verified",
+          "Version PUT only, no Artifact routes"
+        ],
+        [
+          "Local lifecycle",
+          "Verified",
+          "Registry, rollback, withdrawal and upgrade"
+        ],
+        [
+          "Managed Mode mechanics",
+          "Verified",
+          "Native discovery and sandbox reads, simulated launcher child"
+        ],
+        [
+          "Live model and restricted live search",
+          "Unknown",
+          "No conversation or productive access"
+        ]
+      ]
+    },
+    {
+      "schema": 1,
+      "client": "0.1.0",
+      "server": "0.1.2",
+      "image": "ghcr.io/micpoda/integrity@sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8",
+      "wheel_sha256": "bd6b7ffed38a7fb785667c66c15d79d945487c5ff90ca3ed1caf5b1ca8b8d681",
+      "platform": "Linux x86_64, CPython 3.14",
+      "codex": "0.177.3",
+      "verified_on": "2026-12-12",
+      "contracts": {
+        "rest": "v1",
+        "manifest": 1,
+        "configuration": 1,
+        "registry": 1,
+        "cli_response": 1,
+        "sdk": "0.1.0"
+      },
+      "support": null,
+      "capabilities": [
+        [
+          "REST delivery",
+          "Verified",
+          "Automated isolated HTTPS, exact and recommended files and skills"
+        ],
+        [
+          "REST management",
+          "Verified",
+          "Automated 27 operations, conflicts, imports and denials"
+        ],
+        [
+          "Local lifecycle",
+          "Verified",
+          "Automated activation, recovery, rollback, withdrawal and upgrade"
+        ],
+        [
+          "Managed Mode mechanics",
+          "Verified",
+          "Real CLI discovery and sandbox reads. Synthetic launcher child"
+        ],
+        [
+          "Managed Mode model use",
+          "Verified",
+          "Owner-run Linux workstation session on 2026-12-12. Five verified bindings, two skills applied with local references, clean exit. No support commitment"
+        ],
+        [
+          "Normal Mode local copies",
+          "Verified",
+          "Automated exact standalone snapshot checks"
+        ],
+        [
+          "Normal Mode live search in a restricted sandbox",
+          "Unknown",
+          "Network access may be denied"
+        ],
+        [
+          "Native conversation resume",
+          "Unknown",
+          "Outside client scope. Only bindings can be reused"
+        ]
+      ]
+    },
+    {
+      "client": "0.1.0",
+      "server": "0.2.0",
+      "image_kind": "Development image",
+      "capabilities": [
+        [
+          "REST delivery",
+          "Verified",
+          "Tested reads only"
+        ],
+        [
+          "REST management",
+          "Partial",
+          "No Artifact policy editing. Directory import requires protected Web-only policy and can leave an empty draft."
+        ]
+      ]
+    }
+  ],
+  "mcp": "Separate read-only server option, disabled by default. No Client MCP adapter."
 }

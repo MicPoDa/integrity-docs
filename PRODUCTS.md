@@ -9,4 +9,7 @@
 - Review [compatibility](COMPATIBILITY.md), the [client release index](client/releases.json)
   and [0.1.0 notes](client/releases/0.1.0/RELEASE_NOTES.md).
 
-MCP is a possible future server adapter. It is not available in this pair.
+- [0.1.1 notes](client/releases/0.1.1/RELEASE_NOTES.md) cover the coordinated REST change.
+
+- [Security](SECURITY.md) and [third-party notices and corresponding source](THIRD-PARTY-NOTICES.md)
+- [Server releases](server/releases.json) and [release notes](RELEASE_NOTES.md)

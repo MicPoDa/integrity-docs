@@ -2,6 +2,53 @@
 
 [Products](PRODUCTS.md) · [Machine-readable matrix](compatibility.json)
 
+## Client 0.1.1
+
+Isolated checks on 2026-12-16, Linux x86_64, CPython 3.14 and Codex
+0.178.0. REST v1, Manifest 1, configuration 1, registry 1, CLI response 1
+and SDK 0.1.1. No support commitment. Target image ID is local development
+evidence. Revalidate the published digest separately. Client 0.1.1 can
+precede the server upgrade. Update Editor automation and verify OpenAPI
+access first. No in-place server migration was tested here.
+
+Wheel SHA-256 `5a7dfd9b23107e628e12488365435d0fd3bf2a0d634e6f1554e85be6124577ed`
+
+### Server 0.2.0
+
+Development image ID `sha256:8e21c0e13d6bb00fbf1edf8497f29396dd1ab7f5b3ce8edb966ba5036868f806`
+
+| Capability | State | Evidence |
+| --- | --- | --- |
+| Client-first rollout | Verified | Same offline installation with 0.1.2 then 0.2.0 development, independent fixtures |
+| Released server image | Unknown | Pending coordinated acceptance |
+| Hosted validation | Unknown | Development image tested locally only |
+| REST delivery | Verified | Isolated HTTPS, exact and recommended downloads |
+| REST management | Verified | 29 routes, Reader denial, Editor imports and recovery |
+| Policy | Verified | Artifact GET and guarded PUT, sibling projection and stale writer |
+| Local lifecycle | Verified | Registry, rollback, withdrawal and upgrade |
+| Managed Mode mechanics | Verified | Native discovery and sandbox reads, simulated launcher child |
+| Live model and restricted live search | Unknown | No conversation or productive access |
+
+### Server 0.1.2
+
+Release manifest digest `ghcr.io/micpoda/integrity@sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8`
+
+Local linux/amd64 image ID `sha256:42260b10cc417cb79e7292cd7f9fb298f104b9a6238d16623fd4f182bc242308`
+
+| Capability | State | Evidence |
+| --- | --- | --- |
+| Client-first rollout | Verified | Same offline installation with 0.1.2 then 0.2.0 development, independent fixtures |
+| Released server image | Verified | Pinned linux/amd64 release |
+| Hosted validation | Verified | Linux release fixture, independent wheel digest and 27 management routes |
+| REST delivery | Verified | Isolated HTTPS, exact and recommended downloads |
+| REST management | Verified | 27 routes, Reader denial, Editor imports and recovery |
+| Policy | Verified | Version PUT only, no Artifact routes |
+| Local lifecycle | Verified | Registry, rollback, withdrawal and upgrade |
+| Managed Mode mechanics | Verified | Native discovery and sandbox reads, simulated launcher child |
+| Live model and restricted live search | Unknown | No conversation or productive access |
+
+## Previous verification
+
 Client 0.1.0 and Server 0.1.2, REST v1, manifest 1, configuration 1,
 registry 1, CLI response 1 and Python API 0.1.0. Checked 2026-12-12
 on Linux x86_64, CPython 3.14 with Codex CLI 0.177.3.
@@ -24,3 +71,13 @@ Verified records a passed check. Expected compatible is an inference.
 Incompatible requires a demonstrated mismatch. Unknown means insufficient
 evidence. Supported requires a separate maintenance commitment. None is made.
 Product updates are independent. Retest each affected pair before release.
+
+## Client 0.1.0 with Server 0.2.0
+
+Tested reads work in the reviewed scope. Management is partial. No Artifact
+policy editing. Directory import requires protected Web-only distribution
+and may leave a manageable parent and an empty draft. Inspect before retry.
+
+Before 1.0, documented incompatible changes are possible within REST v1.
+MCP is a separate read-only Server option disabled by default.
+Neither Client implements MCP. No general platform support is implied.

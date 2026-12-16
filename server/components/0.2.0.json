@@ -8662,7 +8662,7 @@
       "version": "4.1.1"
     }
   ],
-  "manifest": null,
+  "manifest": "sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883",
   "platform": "linux/amd64",
   "server": "0.2.0"
 }

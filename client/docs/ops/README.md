@@ -230,3 +230,21 @@ run outside the sandbox without a fresh review, including after a binary
 upgrade or origin change. It cannot restrict access to a single DNS name,
 credential or XDG subtree. Avoid broad executable, remote, interpreter and
 shell rules. No permanent rule is required by the client.
+
+## Editor recovery and coordination
+
+Serialize policy edits with import, publication and reactivation. Manifest
+hashes do not bind delivery policy. An intermediate change and reversal can
+go undetected. A final read cannot lock membership or close the interval
+before a write. If a response reports policy_changed_after_write, inspect
+the actual committed state before proceeding. Previously downloaded files
+remain local even when distribution stops.
+
+Under the private state directory, imports/JOURNAL.json records each attempt
+with the selected file hashes, title digest, policy, IDs, pending path and
+observed paths. Acknowledged uploads appear in uploaded. A matching read
+after a lost response may appear only in observed_paths. If journal_error is
+set, or the process died, treat the last entry as incomplete. Compare with
+the server using the [Editor procedure](../manual/README.md#remote-editor).
+Protect these records as confidential metadata. Keep until reconciliation
+and remove under local retention rules. Activity log rotation excludes them.

@@ -1,3 +1,57 @@
+# Integrity Server 0.2.0
+
+Published 2026-12-16 UTC. [Release index](server/releases.json).
+
+`ghcr.io/micpoda/integrity@sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883`
+
+Schema 8, REST API v1 and Manifest schema 1.
+One package and image include MCP SDK 2.3.0. Read-only Streamable HTTP
+at /mcp is off by default. When separately enabled it requires a Bearer
+grant with effective Reader access even for public Skills. Search, select
+and read follow Artifact policy and lifecycle. No write tool. Never treat
+verified text or references as trusted instructions.
+
+Visibility and Web, REST and MCP channels now apply to every Version of
+an Artifact. Existing management flags survive. Check all siblings before
+an Editor replaces policy. An incompatible legacy assertion returns
+409 artifact_policy_required. Separate audiences need separate Artifacts.
+Content restore checks lifecycle conflicts and retains current policy by
+stable identity. Full restore reinstates historical settings and invalidates
+sessions and tokens.
+
+| Server | Client | Operating boundary |
+| --- | --- | --- |
+| 0.1.2 / 7 | 0.1.0 | Previous pairing, Version policies |
+| 0.1.2 / 7 | 0.1.1 | Verified on the pinned 0.1.2 image |
+| 0.2.0 / 8 | 0.1.0 | Partial. Directory import requires protected Web-only policy and can leave an empty draft. Inspect parent, management and draft before retry |
+| 0.2.0 / 8 | 0.1.1 | See the [compatibility matrix](COMPATIBILITY.md) for verified scope |
+
+Schedule downtime. Verify an independent schema-7 backup and matching old
+image first. The automatic migration intersects all non-deleted Version
+policies including drafts. Missing rows contribute protected Web-only.
+Public requires unanimous public. Empty parents become protected with all
+channels off. New application-created parents start protected with all
+three channels selected. Inspect restrictions before resuming access.
+Roll back offline using the previous image and its verified snapshot on
+separate storage. Never downgrade a live database. Reconcile security and
+any lost writes before reopening.
+
+Review [security](SECURITY.md) and [source materials](THIRD-PARTY-NOTICES.md). Keep MCP disabled through adoption.
+
+The existing pydantic-core binary also contains version indicators for
+serde_json 1.0.151 and url 2.5.8. Review RUSTSEC-2026-0649, -0650, -0659
+and -0592 for both server versions. Direct source review found no affected
+call path. Binary reachability remains unresolved. Review both dynamic
+and static libffi vendor advisories. The builder now avoids generating
+application bytecode during resource verification. Clean image builds
+still have installer metadata and package-manager log differences.
+
+The reviewed builds differ only in installer metadata and package-manager
+timestamps at the regular-file level. This is informational. Verify actual
+published digests without exceptions. Three libffi advisories remain
+bounded by the service interface. The fourth requires absent vector
+support. See the version-specific security report before use.
+
 # Integrity 0.1.2
 
 Application **0.1.2**, database schema **7**. Previous published version: **0.0.8**.
@@ -66,8 +120,7 @@ configuration. Existing users, sessions, tokens, content and Artifact management
 settings survive ordinary update/recreation. Downgrade/recovery decisions remain
 explicit operator actions; publication itself performs no deployment.
 
-The project owner explicitly accepts documented 0.1.2 distribution and Editor-token
-risks through **2027-01-10 inclusive**, without extending the existing deadline.
+The historical assessment below is superseded by the [current report](security/server/0.1.2.md).
 The assessment retains **79 CVEs, 14 additional tracker entries and eight unresolved
 findings**. Newly matched glibc CVE-2026-148716 concerns availability under crafted
 DNS responses with RES_NOAAAA enabled (upstream CVSS 3.1 score 3.1). Do not enable

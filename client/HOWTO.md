@@ -5,7 +5,7 @@ For an isolated acceptance account with a reviewed wheel, use the following
 commands without root privileges. Keep the tool directory on your user PATH.
 
 ```sh
-uv tool install --offline --python 3.14 ./dist/integrity_client-0.1.0-py3-none-any.whl
+uv tool install --offline --python 3.14 ./dist/integrity_client-0.1.1-py3-none-any.whl
 integrity-client --version
 integrity-client --help
 integrity-client paths
@@ -30,12 +30,12 @@ After publication, in a new empty directory on Linux with Python 3.14 and uv:
 
 ```sh
 set -eu
-base=https://github.com/MicPoDa/integrity-docs/releases/download/client-v0.1.0
-wheel=integrity_client-0.1.0-py3-none-any.whl
+base=https://github.com/MicPoDa/integrity-docs/releases/download/client-v0.1.1
+wheel=integrity_client-0.1.1-py3-none-any.whl
 for file in "$wheel" SHA256SUMS release.json; do
     curl -fsSL --proto '=https' --proto-redir '=https' "$base/$file" -o "$file"
 done
-grep -E '^[0-9a-f]{64}  integrity_client-0\.1\.0-py3-none-any\.whl$' SHA256SUMS | sha256sum --strict -c -
+grep -E '^[0-9a-f]{64}  integrity_client-0\.1\.1-py3-none-any\.whl$' SHA256SUMS | sha256sum --strict -c -
 sha256sum "$wheel"
 ```
 
@@ -50,5 +50,6 @@ Check version, paths, inventory, offline verification and bootstrap ownership
 again before resuming. No package activation or client update runs by itself.
 For compatible rollback, reinstall the previous verified wheel the same way.
 Stop on incompatible state or missing ownership. Preserve both copies for
-recovery and never restore stale credentials blindly. The first public
-release has no earlier public rollback target.
+recovery and never restore stale credentials blindly. For 0.1.0 rollback, stop Editor tasks first.
+Use Server 0.1.2 for that client's imports. Against Server 0.2.0 the old
+importer can leave empty drafts. Retain the private import journals.

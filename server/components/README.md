@@ -1,7 +1,7 @@
 # Integrity Server components
 
 Linux amd64. Use each register with its exact manifest and archive SHA-256.
-The source record supplies the upstream directory and member hashes or an exact source URL.
+The record supplies the upstream directory and member hashes or an exact source URL.
 Notice paths identify original copyright and license materials within the ZIP.
 Rust candidates include build and other target dependencies. Only binary markers
 are identified separately. These markers cannot prove all transitive linkage.
@@ -14,4 +14,4 @@ are identified separately. These markers cannot prove all transitive linkage.
 | [0.0.7](0.0.7.json) | 87 | 65 | 14 | 31 | sha256:4e2a3381db8480f61363ddee7ad66f636d9fa483ef6b0167197dd69ce68d5fe6 |
 | [0.0.8](0.0.8.json) | 87 | 65 | 14 | 31 | sha256:2e5a019b0a3aeb59c213bb4082746cb8814d14057d0970eff06120d6b62bef56 |
 | [0.1.2](0.1.2.json) | 87 | 65 | 14 | 31 | sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8 |
-| [0.2.0](0.2.0.json) | 87 | 65 | 30 | 42 | Pending |
+| [0.2.0](0.2.0.json) | 87 | 65 | 30 | 42 | sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883 |

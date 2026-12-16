@@ -1,0 +1,63 @@
+{
+  "product": "client",
+  "version": "0.1.1",
+  "revision": 1,
+  "review_date": "2026-12-16",
+  "artifact": {
+    "status": "verified wheel",
+    "wheel_sha256": "5a7dfd9b23107e628e12488365435d0fd3bf2a0d634e6f1554e85be6124577ed"
+  },
+  "scope": "Linux x86_64, CPython 3.14. REST v1 CLI and SDK. No external runtime dependencies or MCP support.",
+  "findings": [
+    {
+      "id": "account",
+      "component": "Integrity Client 0.1.1",
+      "classification": "RISK",
+      "assessment": "residual",
+      "impact_and_control": "Same-user processes may access or replace credentials and records. Isolate accounts and protect paths."
+    },
+    {
+      "id": "release",
+      "component": "Integrity Client 0.1.1",
+      "classification": "RISK",
+      "assessment": "residual",
+      "impact_and_control": "Unsigned metadata can be replaced. Check the wheel against an independently trusted SHA-256."
+    },
+    {
+      "id": "copies",
+      "component": "Integrity Client 0.1.1",
+      "classification": "RISK",
+      "assessment": "residual",
+      "impact_and_control": "Revocation cannot recall earlier copies. Restrict storage and review local retention."
+    },
+    {
+      "id": "policy",
+      "component": "Integrity Client 0.1.1",
+      "classification": "RISK",
+      "assessment": "residual",
+      "impact_and_control": "Concurrent publication, policy reversal or new siblings can invalidate a review. Serialize writes and review every Version again after change."
+    },
+    {
+      "id": "import",
+      "component": "Integrity Client 0.1.1",
+      "classification": "RISK",
+      "assessment": "residual",
+      "impact_and_control": "Interrupted imports can leave partial drafts or uncertain outcomes. Reconcile IDs, hashes and journal before resuming. Never blindly replay."
+    },
+    {
+      "id": "restore",
+      "component": "Integrity Client 0.1.1",
+      "classification": "RISK",
+      "assessment": "residual",
+      "impact_and_control": "Rollback may revive stale local state. Verify current permissions and reconcile copies before use."
+    },
+    {
+      "id": "content",
+      "component": "Integrity Client 0.1.1",
+      "classification": "RISK",
+      "assessment": "residual",
+      "impact_and_control": "A valid hash cannot establish trust. Inspect retrieved instructions and keep host controls authoritative."
+    }
+  ],
+  "next_review": "2027-03-31"
+}
