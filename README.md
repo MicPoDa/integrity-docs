@@ -1,5 +1,7 @@
 # Integrity
 
+[Third-party notices and corresponding source](https://github.com/MicPoDa/integrity-docs/blob/main/THIRD-PARTY-NOTICES.md)
+
 Integrity is a slim service for centrally managing and providing versioned,
 verifiable Skills across clients and agents. It provides protected
 Artifact/Skill workspaces, integrated text editing,

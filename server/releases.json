@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "product": "Integrity Server",
+  "repository": "ghcr.io/micpoda/integrity",
+  "releases": [
+    {
+      "version": "0.0.1",
+      "manifest": "sha256:e4a1e5bc7e3c10f4998fafedd00b6cd432db3c3d5cfd5133b86aca28c5d1fce5",
+      "tag": "v0.0.1",
+      "status": "withdrawn",
+      "components": "components/0.0.1.json"
+    },
+    {
+      "version": "0.0.2",
+      "manifest": "sha256:ae892b14d67c96b2ec4c93932e83562ba7e9d969094c668ef04eb851c5f32d8e",
+      "tag": "v0.0.2",
+      "status": "withdrawn",
+      "components": "components/0.0.2.json"
+    },
+    {
+      "version": "0.0.3",
+      "manifest": "sha256:8959b020129387b5138a5f18ea1f13d1231f2023163d6f2fd25815011eba488d",
+      "tag": "v0.0.3",
+      "status": "published",
+      "components": "components/0.0.3.json"
+    },
+    {
+      "version": "0.0.7",
+      "manifest": "sha256:4e2a3381db8480f61363ddee7ad66f636d9fa483ef6b0167197dd69ce68d5fe6",
+      "tag": "v0.0.7",
+      "status": "published",
+      "components": "components/0.0.7.json"
+    },
+    {
+      "version": "0.0.8",
+      "manifest": "sha256:2e5a019b0a3aeb59c213bb4082746cb8814d14057d0970eff06120d6b62bef56",
+      "tag": "v0.0.8",
+      "status": "published",
+      "components": "components/0.0.8.json"
+    },
+    {
+      "version": "0.1.2",
+      "manifest": "sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8",
+      "tag": "v0.1.2",
+      "status": "published",
+      "components": "components/0.1.2.json"
+    },
+    {
+      "version": "0.2.0",
+      "manifest": null,
+      "tag": "v0.2.0",
+      "status": "pending",
+      "components": "components/0.2.0.json"
+    }
+  ]
+}
