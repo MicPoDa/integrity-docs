@@ -1,6 +1,7 @@
 # Integrity products
 
-- [Integrity Server](README.md) provides the web workspace and REST service.
+- [Integrity Server](README.md) provides the web workspace, REST v1
+  and an optional [read-only MCP endpoint](COMPATIBILITY.md#native-mcp).
   Use its GHCR image and server-specific security guidance.
 - [Integrity Client](client/PACKAGE.md) provides a Python SDK, CLI and per-user
   package management. See [installation](client/HOWTO.md), [CLI and SDK](client/docs/manual/README.md),

@@ -213,5 +213,26 @@
       ]
     }
   ],
-  "mcp": "Separate read-only server option, disabled by default. No Client MCP adapter."
+  "mcp": "Separate read-only server option, disabled by default. No Client MCP adapter.",
+  "native_mcp": {
+    "server": "0.2.0",
+    "image": "ghcr.io/micpoda/integrity@sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883",
+    "host": "Codex CLI 0.178.0",
+    "platform": "Linux",
+    "verified_on": "2026-12-17",
+    "transport": "Streamable HTTP over HTTPS",
+    "enabled_by_default": false,
+    "integrity_client_required": false,
+    "tools": [
+      "search_skills",
+      "get_skill",
+      "read_skill"
+    ],
+    "verified_scope": [
+      "discovery",
+      "recommended Version selection",
+      "bound reads"
+    ],
+    "support": null
+  }
 }

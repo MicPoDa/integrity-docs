@@ -82,3 +82,23 @@ and may leave a manageable parent and an empty draft. Inspect before retry.
 Before 1.0, documented incompatible changes are possible within REST v1.
 MCP is a separate read-only Server option disabled by default.
 Neither Client implements MCP. No general platform support is implied.
+
+## Native MCP
+
+| Server | Host | Transport | Verified scope |
+| --- | --- | --- | --- |
+| 0.2.0 | Codex CLI 0.178.0 on Linux | Streamable HTTP over HTTPS | Discovery, recommended Version selection and bound reads |
+
+Checked on 2026-12-17. After the operator enables MCP and configures a
+Reader credential in the host, start `codex` normally. Integrity Client
+is independent of this connection. The Client pairing results above
+describe separate REST and local installation checks.
+
+The tools are `search_skills`, `get_skill` and `read_skill`. Keep the
+returned binding when reading additional files. Check the Artifact's MCP
+distribution and the eligible Version when a Skill is missing. A Reader
+credential also permits REST reads. Protect it in the host's secret store.
+
+Tool availability does not guarantee automatic selection or correct use
+in every conversation. Treat all retrieved content as untrusted guidance.
+See the [Server overview](README.md) and [security policy](SECURITY.md).
