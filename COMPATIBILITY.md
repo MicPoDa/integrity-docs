@@ -2,6 +2,22 @@
 
 [Products](PRODUCTS.md) · [Machine-readable matrix](compatibility.json)
 
+## Client 0.1.2
+
+Isolated HTTPS on Linux x86_64 and Python 3.14, 2026-12-19.
+Wheel SHA-256 `51dfe417a47c9814305e1c74c6235eea1a1a1421f14ee09bbc4da369abf1b7ce`.
+Install before upgrading to Server 0.2.2 for Editor writes. Client 0.1.1
+rejects that Server during write planning. Reader delivery remains available.
+
+| Server | Evidence | REST v1 management |
+| --- | --- | --- |
+| 0.1.2 | Released image | 27 routes, Version policy |
+| 0.2.0 | Released image | 29 routes, Artifact policy |
+| 0.2.2 | Candidate image | 29 routes, Artifact policy |
+
+Each pairing passed exact and recommended delivery, Reader denial,
+confirmation, import interruption and recovery. No general support commitment.
+
 ## Client 0.1.1
 
 Isolated checks on 2026-12-16, Linux x86_64, CPython 3.14 and Codex

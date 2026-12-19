@@ -5,7 +5,7 @@ For an isolated acceptance account with a reviewed wheel, use the following
 commands without root privileges. Keep the tool directory on your user PATH.
 
 ```sh
-uv tool install --offline --python 3.14 ./dist/integrity_client-0.1.1-py3-none-any.whl
+uv tool install --offline --python 3.14 ./dist/integrity_client-0.1.2-py3-none-any.whl
 integrity-client --version
 integrity-client --help
 integrity-client paths
@@ -30,12 +30,12 @@ After publication, in a new empty directory on Linux with Python 3.14 and uv:
 
 ```sh
 set -eu
-base=https://github.com/MicPoDa/integrity-docs/releases/download/client-v0.1.1
-wheel=integrity_client-0.1.1-py3-none-any.whl
+base=https://github.com/MicPoDa/integrity-docs/releases/download/client-v0.1.2
+wheel=integrity_client-0.1.2-py3-none-any.whl
 for file in "$wheel" SHA256SUMS release.json; do
     curl -fsSL --proto '=https' --proto-redir '=https' "$base/$file" -o "$file"
 done
-grep -E '^[0-9a-f]{64}  integrity_client-0\.1\.1-py3-none-any\.whl$' SHA256SUMS | sha256sum --strict -c -
+grep -E '^[0-9a-f]{64}  integrity_client-0\.1\.2-py3-none-any\.whl$' SHA256SUMS | sha256sum --strict -c -
 sha256sum "$wheel"
 ```
 

@@ -338,7 +338,7 @@ and local package workflows need no new confirmation.
 | --- | --- |
 | create-artifact, create-version, copy-version, import (including resume) | Add a reviewed dry run and explicit confirmation on both servers |
 | publish, lifecycle, recommend, clear-recommendation, distribution, delete-version | Keep confirmation and regenerate plans with the new client |
-| replace-policy | Only on 0.2.0. Review sibling exposure and future scope in addition to the expected ID and policy |
+| replace-policy | Only with Artifact policy. Review sibling exposure and future scope in addition to the expected ID and policy |
 
 1. Use `--json --non-interactive remote ACTION` with the intended inputs and
    `--dry-run`. Require exit 0, schema 1 and ok true. Protect the entire
@@ -361,13 +361,16 @@ and local package workflows need no new confirmation.
 ### Select and review delivery policy
 
 Editor writes require anonymous HTTPS GET of /openapi.json at the configured
-base. The client checks the advertised version and REST v1 management routes
-before writing. Unknown or inconsistent contracts block writes. Reader
+base. From Client 0.1.2, the client checks the /rest/v1/ management routes
+and how the Version response exposes visibility and channels. The Server
+release number does not select the interface. Extra routes are allowed.
+Both read-only fields require both Artifact policy operations. Without
+those operations the Version fields must both be writable. Unknown or inconsistent contracts block writes. Reader
 delivery has no discovery requirement. Inspect policy_model in the plan.
 
-- Server 0.1.2 uses Version policy. New drafts default to protected and Web
+- Version policy (for example Server 0.1.2). New drafts default to protected and Web
   only. Use distribution on the selected Version. Copy fields govern inheritance.
-- Server 0.2.0 uses Artifact policy. New parents default to protected with
+- Artifact policy (for example Server 0.2.0 and 0.2.2). New parents default to protected with
   web, rest and mcp selected. Selection does not start a service. Drafts
   inherit even public or all-off settings. Management access remains separate.
   Version distribution accepts only an equal assertion. A difference returns
@@ -411,7 +414,7 @@ server input objects. Never put credentials into these files.
 | distribution | visibility and channels |
 | replace-policy | expected_artifact_id, expected, confirm_all_versions, visibility and channels |
 
-Review the complete copy source and selected IDs. On 0.2.0 include both
+Review the complete copy source and selected IDs. With Artifact policy include both
 visibility and channels in copy_fields or omit the array to copy all fields.
 Partial policy resets are refused. Copy creates a draft and leaves the
 source status unchanged. Use --source-id with copy-source, --revision with revision,

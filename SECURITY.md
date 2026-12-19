@@ -15,6 +15,7 @@ security, maintenance, response-time or support guarantee.
 | Server | [0.2.0](security/server/0.2.0.md) | Verified release inventory | [JSON](security/server/0.2.0.json) |
 | Client | [0.1.0](security/client/0.1.0.md) | Interoperability only | [JSON](security/client/0.1.0.json) |
 | Client | [0.1.1](security/client/0.1.1.md) | Published wheel, operational risks | [JSON](security/client/0.1.1.json) |
+| Client | [0.1.2](security/client/0.1.2.md) | Published wheel, operational risks | [JSON](security/client/0.1.2.json) |
 
 Reports and JSON registers can change independently of software releases.
 Use the product, version, artifact identity, review date and report revision

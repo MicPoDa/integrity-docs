@@ -211,6 +211,101 @@
           "No Artifact policy editing. Directory import requires protected Web-only policy and can leave an empty draft."
         ]
       ]
+    },
+    {
+      "server": "0.2.0",
+      "image": "ghcr.io/micpoda/integrity@sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883",
+      "image_kind": "Release manifest digest",
+      "platform_image_id": "sha256:86e131baf18889a57a213394241504515394c1efb218b803bc2b95c62c84e8ce",
+      "schema": 1,
+      "client": "0.1.2",
+      "verified_on": "2026-12-19",
+      "wheel_sha256": "51dfe417a47c9814305e1c74c6235eea1a1a1421f14ee09bbc4da369abf1b7ce",
+      "platform": "Linux x86_64, CPython 3.14",
+      "support": null,
+      "contracts": {
+        "rest": "v1",
+        "manifest": 1,
+        "configuration": 1,
+        "registry": 1,
+        "cli_response": 1,
+        "sdk": "0.1.2"
+      },
+      "capabilities": [
+        [
+          "REST delivery",
+          "Verified",
+          "Exact and recommended"
+        ],
+        [
+          "REST management",
+          "Verified",
+          "29 routes, Reader denial, import and recovery"
+        ]
+      ]
+    },
+    {
+      "server": "0.1.2",
+      "image": "ghcr.io/micpoda/integrity@sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8",
+      "image_kind": "Release manifest digest",
+      "platform_image_id": "sha256:42260b10cc417cb79e7292cd7f9fb298f104b9a6238d16623fd4f182bc242308",
+      "schema": 1,
+      "client": "0.1.2",
+      "verified_on": "2026-12-19",
+      "wheel_sha256": "51dfe417a47c9814305e1c74c6235eea1a1a1421f14ee09bbc4da369abf1b7ce",
+      "platform": "Linux x86_64, CPython 3.14",
+      "support": null,
+      "contracts": {
+        "rest": "v1",
+        "manifest": 1,
+        "configuration": 1,
+        "registry": 1,
+        "cli_response": 1,
+        "sdk": "0.1.2"
+      },
+      "capabilities": [
+        [
+          "REST delivery",
+          "Verified",
+          "Exact and recommended"
+        ],
+        [
+          "REST management",
+          "Verified",
+          "27 routes, Reader denial, import and recovery"
+        ]
+      ]
+    },
+    {
+      "server": "0.2.2",
+      "image": "sha256:0599746752842cb6b594c8d26392b985dc1487182832e770a4271b64d6b4a",
+      "image_kind": "Candidate image ID",
+      "schema": 1,
+      "client": "0.1.2",
+      "verified_on": "2026-12-19",
+      "wheel_sha256": "51dfe417a47c9814305e1c74c6235eea1a1a1421f14ee09bbc4da369abf1b7ce",
+      "platform": "Linux x86_64, CPython 3.14",
+      "support": null,
+      "contracts": {
+        "rest": "v1",
+        "manifest": 1,
+        "configuration": 1,
+        "registry": 1,
+        "cli_response": 1,
+        "sdk": "0.1.2"
+      },
+      "capabilities": [
+        [
+          "REST delivery",
+          "Verified",
+          "Exact and recommended"
+        ],
+        [
+          "REST management",
+          "Verified",
+          "29 routes, Reader denial, import and recovery"
+        ]
+      ]
     }
   ],
   "mcp": "Separate read-only server option, disabled by default. No Client MCP adapter.",
