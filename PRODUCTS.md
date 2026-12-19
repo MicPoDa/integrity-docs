@@ -10,6 +10,7 @@
 - Review [compatibility](COMPATIBILITY.md), the [client release index](client/releases.json)
   and [0.1.0 notes](client/releases/0.1.0/RELEASE_NOTES.md).
 
+- [Client 0.1.2](https://github.com/MicPoDa/integrity-docs/releases/tag/client-v0.1.2) selects REST v1 capabilities independently of the Server release number. Read the [upgrade notes](client/releases/0.1.2/RELEASE_NOTES.md) before upgrading the Server.
 - [0.1.1 notes](client/releases/0.1.1/RELEASE_NOTES.md) cover the coordinated REST change. The [published wheel](https://github.com/MicPoDa/integrity-docs/releases/tag/client-v0.1.1) passed isolated verification with both released images after the notes were frozen.
 
 - [Security](SECURITY.md) and [third-party notices and corresponding source](THIRD-PARTY-NOTICES.md)
