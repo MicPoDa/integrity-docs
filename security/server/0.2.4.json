@@ -1,0 +1,47 @@
+{
+  "product": "server",
+  "version": "0.2.4",
+  "revision": 3,
+  "review_date": "2026-12-19",
+  "artifact": {
+    "platform": "linux/amd64",
+    "manifest": "sha256:158013e9b31f55f9f746648fc36f0daec684d3bad40f6bb6d392ec171c4bfc24",
+    "status": "published"
+  },
+  "scope": "Linux amd64 verified release. PyPI release metadata for 47 locked external versions on 2026-12-19 had no active matches. Earlier Debian and native assessment retained. No fresh general scan.",
+  "baseline": "0.2.2.json",
+  "findings": [
+    {
+      "id": "SYSTEM-ACCESS",
+      "component": "System administration",
+      "versions": [
+        "0.2.4"
+      ],
+      "classification": "RISK",
+      "assessment": "review_required",
+      "controls": "Grant system_admin only at the console. Review roles, deployment controls and saved preferences after full restore."
+    },
+    {
+      "id": "RECOVERY",
+      "component": "Schema 10 migration",
+      "versions": [
+        "0.2.4"
+      ],
+      "classification": "RISK",
+      "assessment": "review_required",
+      "controls": "Keep an independent verified prior backup and compatible software. Test isolated recovery and create a new schema-10 backup."
+    },
+    {
+      "id": "OPERATOR-OUTPUT",
+      "component": "Local CLI diagnostics",
+      "versions": [
+        "0.2.4"
+      ],
+      "classification": "RISK",
+      "assessment": "review_required",
+      "controls": "Keep detailed status output private. It exposes local paths and network configuration."
+    }
+  ],
+  "next_review": "2027-03-31",
+  "source_archive_sha256": "93e4fc3f2a1e4fb0d4c502ce29d5e5055160c43ad9d1776a38bb6296b46401e0"
+}

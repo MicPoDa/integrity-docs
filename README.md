@@ -4,10 +4,10 @@
 · [Security reports](https://github.com/MicPoDa/integrity-docs/blob/main/SECURITY.md)
 · [Compatibility](https://github.com/MicPoDa/integrity-docs/blob/main/COMPATIBILITY.md)
 
-**Server 0.2.2 / schema 9.** Review all policies before enabling access. New Artifacts
+**Server 0.2.4 / schema 10.** Review all policies before enabling access. New Artifacts
 are protected. Manual creation enables Web, REST and MCP flags by default.
 New Skills created by ZIP import start with all three flags disabled. One policy covers all Versions.
-Read-only MCP is disabled by default. Migration intersects non-deleted Version policies. Retain the
+Read-only MCP is disabled by default. Retain the
 verified prior backup and matching image for offline rollback. No in-place downgrade.
 REST v1 Version distribution changes that differ return 409 artifact_policy_required.
 Client 0.1.0 directory imports require protected Web-only policy and can leave empty
@@ -19,9 +19,17 @@ No import publishes a Version. Automatic search and collapsible Files and
 History views simplify navigation. My Profile supports an optional time zone.
 Stored timestamps stay in UTC.
 
-Before upgrading from 0.2.0, stop traffic and writes and verify a schema-8
-backup. Startup migrates to schema 9. Check sign-in and database health and
-take a new backup. Rollback requires the old image and its matching backup.
+Before upgrading directly from 0.2.2 or 0.2.3, isolate traffic and writers.
+Verify a schema-9 backup and an independent recovery copy. Retain the prior
+image and configuration. Startup migrates to schema 10 and preserves existing
+grants. Only the console can assign the separate `system_admin` role.
+Check sign-in, database integrity and effective access. Take a new schema-10
+backup before reopening. Never start the older image against schema 10.
+
+Use System to check health and readiness. System administrators can restrict
+REST, REST management and MCP or enable manual maintenance. MCP also requires
+deployment enablement. Run `integrity status --details` inside the deployment
+to inspect local paths and effective interface settings. Keep the report private.
 
 The single Server package and image include the MCP SDK even when the
 endpoint is off. Manifest schema 1 remains unchanged. Treat Skill names,
@@ -32,8 +40,7 @@ retrieved file. Require separate authorization for consequential actions.
 Keep MCP disabled during upgrades and recovery. Review every Artifact and
 effective Reader grant before considering a separate enablement.
 
-For REST Editor automation, install Client 0.1.2 before upgrading to
-Server 0.2.2. Client 0.1.1 rejects writes to this Server during preflight.
+For REST Editor automation, use Client 0.1.2. Client 0.1.1 rejects writes to this Server during preflight.
 Client 0.1.2 checks the REST v1 routes and policy fields in OpenAPI
 independently of the Server release number. Keep anonymous HTTPS access
 to /openapi.json available. Review the compatibility matrix, reconcile
@@ -46,7 +53,7 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Server **0.2.2 / schema 9** retains independent backup storage and adds
+Server **0.2.4 / schema 10** includes independent backup storage,
 compact Version states/counts, bounded descriptions and owner expiry-only changes
 with accessible Token status/warning symbols and a separate content restore that
 preserves current credentials. Review the operating risks in
@@ -56,7 +63,7 @@ assessment and upgrade instructions before replacing an older installation.
 
 The service provides an informational web page, public technical endpoints, OpenAPI and
 protected Web APIs,
-immutable instance identity, a local SQLite database (schema **9**, users,
+immutable instance identity, a local SQLite database (schema **10**, users,
 grants, sessions and draft content), embedded forward migrations, persistent
 maintenance, structured daily
 logging, an administrative CLI, verified backup/restore, local login, a
@@ -94,7 +101,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.2.2
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.2.4
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```
@@ -147,8 +154,9 @@ refuses new mutating commands. Logs are not tamper-proof against host administra
 Static assets remain local. HTTP does not change `instance.json`, initialize a
 missing database, repair corruption or migrate schemas. Automatic migration occurs
 at application startup, under exclusive own operating access. During maintenance,
-landing/static/technical interfaces remain available; other application paths are
-blocked with 503. Manual and automatic reasons are independent and persistent.
+static notices and technical checks remain available. Manual maintenance
+allows limited System access for system administrators. Automatic maintenance
+requires console recovery. Manual and automatic reasons are independent and persistent.
 Disabling the manual flag never clears a data error or interrupted restore.
 Login is at `/login`; the authenticated workspace is `/app`. Protect production
 access with HTTPS and retain appropriate network restrictions. Regular readiness
@@ -162,6 +170,7 @@ checks are cheap access/schema checks, not full database integrity proof.
 integrity --help
 integrity version
 integrity status
+integrity status --details
 integrity database check
 integrity maintenance status
 integrity maintenance on
@@ -428,12 +437,12 @@ later changes are lost. Restore invalidates sessions/tokens, so sign in again an
 consciously issue required replacement credentials. Publication does not deploy
 or migrate an existing installation automatically.
 
-## 0.2.2 content recovery
+## 0.2.4 content recovery
 
-The new trusted offline CLI operation `integrity backup restore-content SOURCE
+The trusted offline CLI operation `integrity backup restore-content SOURCE
 --replace` restores the complete content snapshot while retaining current users,
 passwords, roles, tokens (all current expiry/status data) and login limits. Web
-sessions are invalidated. Same-instance complete schema-9 source and valid current
+sessions are invalidated. Same-instance complete schema-10 source and valid current
 security are mandatory. Source-only credentials never become usable; current
 credentials missing from the source remain. Existing Artifact management and delivery
 settings stay current. Restored-only Artifacts are protected with all delivery

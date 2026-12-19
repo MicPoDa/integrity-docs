@@ -1,5 +1,30 @@
 # Integrity Server release notes
 
+## Integrity Server 0.2.4
+
+Published 2026-12-19 UTC. [Release index](server/releases.json).
+
+`ghcr.io/micpoda/integrity@sha256:158013e9b31f55f9f746648fc36f0daec684d3bad40f6bb6d392ec171c4bfc24`
+
+Upgrade directly from 0.2.2. The 0.2.3 development work is included.
+The separate system administrator role controls global REST, REST
+management, MCP and manual maintenance. Use the console to grant the role.
+Check local paths and effective controls with `integrity status --details`.
+Treat its output as private. MCP requires separate deployment enablement.
+
+Editors can start a Skill from a template, review portable export names
+and long-file warnings, and retain manual import choices. Deletion requires
+the exact version label. Deleted labels remain reserved and visible to Editors.
+
+Isolate traffic and verify an independent schema-9 backup before migration.
+Keep the old image and configuration. Verify schema 10, account grants,
+effective interfaces and a fresh backup before resuming normal operation.
+Rollback requires the matching earlier backup. Never run the older Server
+against schema 10. Client 0.1.2 continues to use REST v1.
+
+See the [security review](security/server/0.2.4.md) and
+[component register](server/components/0.2.4.json).
+
 ## Integrity Server 0.2.2
 
 Published 2026-12-19 UTC. [Release index](server/releases.json).
