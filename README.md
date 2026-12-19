@@ -4,13 +4,24 @@
 · [Security reports](https://github.com/MicPoDa/integrity-docs/blob/main/SECURITY.md)
 · [Compatibility](https://github.com/MicPoDa/integrity-docs/blob/main/COMPATIBILITY.md)
 
-**Server 0.2.0 / schema 8.** Review all policies before enabling access. New Artifacts
-are protected with Web, REST and MCP flags enabled. One policy covers all Versions.
+**Server 0.2.2 / schema 9.** Review all policies before enabling access. New Artifacts
+are protected. Manual creation enables Web, REST and MCP flags by default.
+New Skills created by ZIP import start with all three flags disabled. One policy covers all Versions.
 Read-only MCP is disabled by default. Migration intersects non-deleted Version policies. Retain the
 verified prior backup and matching image for offline rollback. No in-place downgrade.
 REST v1 Version distribution changes that differ return 409 artifact_policy_required.
 Client 0.1.0 directory imports require protected Web-only policy and can leave empty
 drafts. Use separate Artifacts for different audiences.
+
+Editors can export separate portable Skill ZIPs and review multiple archives
+before importing selected drafts. Compare duplicates and whitespace changes.
+No import publishes a Version. Automatic search and collapsible Files and
+History views simplify navigation. My Profile supports an optional time zone.
+Stored timestamps stay in UTC.
+
+Before upgrading from 0.2.0, stop traffic and writes and verify a schema-8
+backup. Startup migrates to schema 9. Check sign-in and database health and
+take a new backup. Rollback requires the old image and its matching backup.
 
 The single Server package and image include the MCP SDK even when the
 endpoint is off. Manifest schema 1 remains unchanged. Treat Skill names,
@@ -21,12 +32,12 @@ retrieved file. Require separate authorization for consequential actions.
 Keep MCP disabled during upgrades and recovery. Review every Artifact and
 effective Reader grant before considering a separate enablement.
 
-REST v1 continues in Server 0.2.0. Before 1.0.0, published contracts may
-change incompatibly with explicit documentation. Plan a coordinated upgrade
-from Server 0.1.2 and Client 0.1.0 to Server 0.2.0 and Client 0.1.1.
-Install Client 0.1.1 first. Check the compatibility matrix before
-rollout. Retain the policy checks above. Full compatibility with older
-clients is not guaranteed.
+For REST Editor automation, install Client 0.1.2 before upgrading to
+Server 0.2.2. Client 0.1.1 rejects writes to this Server during preflight.
+Client 0.1.2 checks the REST v1 routes and policy fields in OpenAPI
+independently of the Server release number. Keep anonymous HTTPS access
+to /openapi.json available. Review the compatibility matrix, reconcile
+interrupted imports and regenerate confirmations before resuming writes.
 
 Integrity is a slim service for centrally managing and providing versioned,
 verifiable Skills across clients and agents. It provides protected
@@ -35,7 +46,7 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Server **0.2.0 / schema 8** retains independent backup storage and adds
+Server **0.2.2 / schema 9** retains independent backup storage and adds
 compact Version states/counts, bounded descriptions and owner expiry-only changes
 with accessible Token status/warning symbols and a separate content restore that
 preserves current credentials. Review the operating risks in
@@ -45,7 +56,7 @@ assessment and upgrade instructions before replacing an older installation.
 
 The service provides an informational web page, public technical endpoints, OpenAPI and
 protected Web APIs,
-immutable instance identity, a local SQLite database (schema **8**, users,
+immutable instance identity, a local SQLite database (schema **9**, users,
 grants, sessions and draft content), embedded forward migrations, persistent
 maintenance, structured daily
 logging, an administrative CLI, verified backup/restore, local login, a
@@ -83,7 +94,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.2.0
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.2.2
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```
@@ -417,12 +428,12 @@ later changes are lost. Restore invalidates sessions/tokens, so sign in again an
 consciously issue required replacement credentials. Publication does not deploy
 or migrate an existing installation automatically.
 
-## 0.2.0 content recovery
+## 0.2.2 content recovery
 
 The new trusted offline CLI operation `integrity backup restore-content SOURCE
 --replace` restores the complete content snapshot while retaining current users,
 passwords, roles, tokens (all current expiry/status data) and login limits. Web
-sessions are invalidated. Same-instance complete schema-8 source and valid current
+sessions are invalidated. Same-instance complete schema-9 source and valid current
 security are mandatory. Source-only credentials never become usable; current
 credentials missing from the source remain. Existing Artifact management and delivery
 settings stay current. Restored-only Artifacts are protected with all delivery

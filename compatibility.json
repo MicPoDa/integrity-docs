@@ -278,8 +278,8 @@
     },
     {
       "server": "0.2.2",
-      "image": "sha256:0599746752842cb6b594c8d26392b985dc1487182832e770a4271b64d6b4a",
-      "image_kind": "Candidate image ID",
+      "image": "ghcr.io/micpoda/integrity@sha256:9f0786af0a6530ad9e334366050e3eb05dfc136b3ede1a68295e59b6574c47af",
+      "image_kind": "Release manifest digest",
       "schema": 1,
       "client": "0.1.2",
       "verified_on": "2026-12-19",
@@ -304,6 +304,27 @@
           "REST management",
           "Verified",
           "29 routes, Reader denial, import and recovery"
+        ]
+      ],
+      "platform_image_id": "sha256:5ad9b82d95d77e4550d4a7447aa3ca3bd8bf087f830ffc8c395b87f40154bf19"
+    },
+    {
+      "client": "0.1.1",
+      "server": "0.2.2",
+      "image_kind": "Candidate image ID",
+      "image": "sha256:0599746752842cb6b594c8d26392b985dc1487182832e770a4271b64d6b4a",
+      "verified_on": "2026-12-19",
+      "support": null,
+      "capabilities": [
+        [
+          "REST delivery",
+          "Verified",
+          "Exact and recommended"
+        ],
+        [
+          "Editor writes",
+          "Incompatible",
+          "Client rejects the Server release number before submitting the request"
         ]
       ]
     }

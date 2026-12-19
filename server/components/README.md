@@ -15,3 +15,4 @@ are identified separately. These markers cannot prove all transitive linkage.
 | [0.0.8](0.0.8.json) | 87 | 65 | 14 | 31 | sha256:2e5a019b0a3aeb59c213bb4082746cb8814d14057d0970eff06120d6b62bef56 |
 | [0.1.2](0.1.2.json) | 87 | 65 | 14 | 31 | sha256:fd2e38c4e3a9e340fc9d2a0cded09c6fcf0c70afed75dd604c23f76b9a47fdf8 |
 | [0.2.0](0.2.0.json) | 87 | 65 | 30 | 42 | sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883 |
+| [0.2.2](0.2.2.json) | 87 | 65 | 30 | 42 | sha256:9f0786af0a6530ad9e334366050e3eb05dfc136b3ede1a68295e59b6574c47af |

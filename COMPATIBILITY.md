@@ -13,7 +13,7 @@ rejects that Server during write planning. Reader delivery remains available.
 | --- | --- | --- |
 | 0.1.2 | Released image | 27 routes, Version policy |
 | 0.2.0 | Released image | 29 routes, Artifact policy |
-| 0.2.2 | Candidate image | 29 routes, Artifact policy |
+| 0.2.2 | [Released image](server/releases.json) | 29 routes, Artifact policy |
 
 Each pairing passed exact and recommended delivery, Reader denial,
 confirmation, import interruption and recovery. No general support commitment.

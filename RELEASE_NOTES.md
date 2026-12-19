@@ -1,4 +1,32 @@
-# Integrity Server 0.2.0
+# Integrity Server release notes
+
+## Integrity Server 0.2.2
+
+Published 2026-12-19 UTC. [Release index](server/releases.json).
+
+`ghcr.io/micpoda/integrity@sha256:9f0786af0a6530ad9e334366050e3eb05dfc136b3ede1a68295e59b6574c47af`
+
+This release includes the 0.2.1 development work. Editors can export
+individual portable Skill ZIPs, review multiple imports for duplicates and
+whitespace changes and create selected drafts together. New Skills created
+through ZIP import start protected with distribution disabled.
+
+Search reacts to filters and typing. Artifact filters include distribution
+channels. Version actions, Files and History navigation, profile preferences
+and token navigation have changed. The content restore preview counts
+Versions present only in the current database.
+
+Install [Client 0.1.2](client/releases/0.1.2/RELEASE_NOTES.md) before upgrading
+for REST Editor writes. REST v1 and Manifest 1 remain unchanged. Review
+[compatibility](COMPATIBILITY.md) and [operating risks](security/server/0.2.2.md).
+
+Stop traffic and writes and verify a matching independent schema-8 backup
+before upgrading from 0.2.0. Keep MCP off throughout the upgrade. Startup
+adds optional time zone preferences in schema 9. Verify identity, sign-in,
+readiness, authorization and backups before resuming. Rollback requires
+the previous image and matching backup. No in-place downgrade.
+
+## Integrity Server 0.2.0
 
 Published 2026-12-16 UTC. [Release index](server/releases.json).
 
@@ -52,13 +80,13 @@ published digests without exceptions. Three libffi advisories remain
 bounded by the service interface. The fourth requires absent vector
 support. See the version-specific security report before use.
 
-# Integrity 0.1.2
+## Integrity 0.1.2
 
 Application **0.1.2**, database schema **7**. Previous published version: **0.0.8**.
 Includes the intermediate local 0.1.0 and 0.1.1 development stages.
 Publication does not update existing installations.
 
-## Independent backup storage
+### Independent backup storage
 
 Configure INTEGRITY_BACKUP_DIR independently of data and log directories, including
 separate Docker mounts. The compatible default remains DATA_DIR/backups; explicit
@@ -67,7 +95,7 @@ safety copies honor the configured directory and capacity/access requirements.
 No existing backup is automatically moved or deleted. Failed required preservation
 stops the dependent operation.
 
-## Clearer catalogue and account controls
+### Clearer catalogue and account controls
 
 REST Management has a dedicated accessible icon/status column and an All/Enabled/
 Disabled Web filter combined with search, existing filters and pagination.
@@ -89,7 +117,7 @@ Password-change fields use standard autocomplete guidance without dummy fields
 or timed clearing. Application responses never prefill passwords. Firefox or an
 external password manager may still override those hints; login autofill remains.
 
-## Separate content restore
+### Separate content restore
 
 New trusted offline command: `integrity backup restore-content SOURCE --replace`.
 It restores the complete content snapshot while preserving current users/passwords,
@@ -112,7 +140,7 @@ restored Tokens permanently revoked. Use full recovery for supported disaster-
 recovery cases and consciously reissue credentials. Do not retry failed restore
 operations automatically or use hostile backups.
 
-## Upgrade and security
+### Upgrade and security
 
 Upgrading from published 0.0.8 keeps schema 7; no migration is added. Preserve a
 verified compatible pre-upgrade snapshot, previous immutable image and runtime
@@ -134,7 +162,7 @@ REST delivery/management boundaries remain. MCP, OAuth, automatic Skill executio
 and installation are not implemented. Full release validation is required for the
 exact published image; private network assumptions do not protect arbitrary users.
 
-## Published immutable image
+### Published immutable image
 
 Image: `ghcr.io/micpoda/integrity:0.1.2` (linux/amd64).
 
