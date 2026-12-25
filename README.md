@@ -4,7 +4,7 @@
 · [Security reports](https://github.com/MicPoDa/integrity-docs/blob/main/SECURITY.md)
 · [Compatibility](https://github.com/MicPoDa/integrity-docs/blob/main/COMPATIBILITY.md)
 
-**Server 0.2.4 / schema 10.** Review all policies before enabling access. New Artifacts
+**Server 0.3.0 / schema 10.** Review all policies before enabling access. New Artifacts
 are protected. Manual creation enables Web, REST and MCP flags by default.
 New Skills created by ZIP import start with all three flags disabled. One policy covers all Versions.
 Read-only MCP is disabled by default. Retain the
@@ -18,6 +18,16 @@ before importing selected drafts. Compare duplicates and whitespace changes.
 No import publishes a Version. Automatic search and collapsible Files and
 History views simplify navigation. My Profile supports an optional time zone.
 Stored timestamps stay in UTC.
+
+In 0.3.0, Artifact details show the newest 20, 200 or all matching Versions.
+Select **Active only** to hide drafts and older lifecycle states. Recommendation
+actions appear above lifecycle changes. In **My Profile → Access Tokens**,
+select an eligible status to disable or enable your token directly.
+
+System administrators can switch between Health and Settings. An orange
+**Maintenance** badge means manual maintenance alone blocks readiness.
+Other failures still show **Degraded**. The public maintenance notice works
+without the database or workspace assets. Upgrading from 0.2.4 keeps schema 10.
 
 Before upgrading directly from 0.2.2 or 0.2.3, isolate traffic and writers.
 Verify a schema-9 backup and an independent recovery copy. Retain the prior
@@ -53,7 +63,7 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Server **0.2.4 / schema 10** includes independent backup storage,
+Server **0.3.0 / schema 10** includes independent backup storage,
 compact Version states/counts, bounded descriptions and owner expiry-only changes
 with accessible Token status/warning symbols and a separate content restore that
 preserves current credentials. Review the operating risks in
@@ -101,7 +111,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.2.4
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.3.0
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```

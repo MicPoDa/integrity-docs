@@ -14,10 +14,17 @@ separately remain subject to their own terms.
 SHA-256 `93e4fc3f2a1e4fb0d4c502ce29d5e5055160c43ad9d1776a38bb6296b46401e0`.
 
 Use this common download for 0.0.1–0.0.3, 0.0.7, 0.0.8, 0.1.2,
-0.2.0, 0.2.2 and 0.2.4 on Linux amd64. Select the register matching your manifest.
+0.2.0, 0.2.2, 0.2.4 and 0.3.0 on Linux amd64. Select the register matching your manifest.
 The two earliest images stay withdrawn. Earlier recipients may use
 these materials or contact the maintainer privately about missing
 materials or prior offers. Availability here does not establish past delivery.
+
+For Server 0.3.0 the Debian versions and corresponding sources remain
+unchanged. Ten Python packages have new source URLs and SHA-256 values
+in the register. Their notice contents match the archived copies.
+The `notice_mapping` field maps each affected ZIP path to its installed
+path in the new image. The rpds-py extension now shares the existing
+PyO3 and PyO3 FFI 0.30.1 markers.
 
 ## Reading the registers
 
@@ -40,7 +47,7 @@ materials or prior offers. Availability here does not establish past delivery.
   exact source URL. These include permissive runtime libraries, CPython
   and Python packages. No external mirror substitutes for required
   source in the ZIP. Retain all notices, including static OpenSSL and
-  libffi in Servers 0.2.0, 0.2.2 and 0.2.4. CPython's upstream source SBOM includes optional
+  libffi in Servers 0.2.0, 0.2.2, 0.2.4 and 0.3.0. CPython's upstream source SBOM includes optional
   components. Extra Rust notices are precautionary. Cargo resolution is
   broader than code demonstrably present in the binaries.
 - Check the download with sha256sum -c SHA256SUMS in its directory,

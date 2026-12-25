@@ -4,7 +4,7 @@
 
 ## Client 0.1.2
 
-Isolated HTTPS on Linux x86_64 and Python 3.14, 2026-12-19.
+Isolated HTTPS on Linux x86_64 and Python 3.14, 2026-12-19 and 2026-12-25.
 Wheel SHA-256 `51dfe417a47c9814305e1c74c6235eea1a1a1421f14ee09bbc4da369abf1b7ce`.
 Install before upgrading to Server 0.2.2 for Editor writes. Client 0.1.1
 rejects that Server during write planning. Reader delivery remains available.
@@ -15,6 +15,7 @@ rejects that Server during write planning. Reader delivery remains available.
 | 0.2.0 | Released image | 29 routes, Artifact policy |
 | 0.2.2 | [Released image](server/releases.json) | 29 routes, Artifact policy |
 | 0.2.4 | [Released image](server/releases.json) | 29 routes, Artifact policy |
+| 0.3.0 | [Released image](server/releases.json) | 29 routes, Artifact policy |
 
 Each pairing passed exact and recommended delivery, Reader denial,
 confirmation, import interruption and recovery. No general support commitment.

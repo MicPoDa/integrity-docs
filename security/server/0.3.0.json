@@ -1,0 +1,378 @@
+{
+  "product": "server",
+  "version": "0.3.0",
+  "revision": 2,
+  "review_date": "2026-12-25",
+  "artifact": {
+    "platform": "linux/amd64",
+    "manifest": "sha256:8a03b600a4387733951097c58825732658e0c95b719964048edaf5972c02def5",
+    "image_id": "sha256:03c36dc6dddda4526553bdb1fee55c3164036c01db5643d86b71a78eb5e54ea1",
+    "status": "published"
+  },
+  "scope": "Verified Linux amd64 release. PyPI metadata, Debian tracker, CISA KEV and changes since 0.2.4. No complete native reachability analysis.",
+  "baseline": "0.2.4.json",
+  "findings": [
+    {
+      "id": "CVE-2026-152923",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-154739",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-154740",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-154741",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-154742",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-156327",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-156328",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-156329",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-156330",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-156331",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "controls": "The disclosed version range starts after SQLite 3.46.1."
+    },
+    {
+      "id": "CVE-2026-156332",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "controls": "The disclosed version range starts after SQLite 3.46.1."
+    },
+    {
+      "id": "CVE-2026-156333",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-156334",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-156335",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "controls": "The required build option is absent from the bundled SQLite compile options."
+    },
+    {
+      "id": "CVE-2026-159445",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159446",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159447",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159448",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159449",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159450",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "controls": "The required build option is absent from the bundled SQLite compile options."
+    },
+    {
+      "id": "CVE-2026-159451",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159452",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-159453",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159454",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159455",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159456",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "controls": "The required build option is absent from the bundled SQLite compile options."
+    },
+    {
+      "id": "CVE-2026-159457",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159458",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-159459",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159460",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "INFORMATION",
+      "assessment": "not_applicable",
+      "controls": "The disclosed version range starts after SQLite 3.46.1."
+    },
+    {
+      "id": "CVE-2026-159502",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No matching service operation identified. Use application-defined statements and trusted databases. Verify independent backups before restore."
+    },
+    {
+      "id": "CVE-2026-159503",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-159504",
+      "component": "sqlite3",
+      "versions": [
+        "3.46.1-7+deb13u2"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "SQLite supports the feature but Integrity does not invoke it. Do not accept external SQL or untrusted databases."
+    },
+    {
+      "id": "CVE-2026-120664",
+      "component": "openssl",
+      "versions": [
+        "3.5.10-1~deb13u1"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "mitigated",
+      "controls": "No application certificate verification callback accepts errors. Keep strict verification and external TLS termination."
+    },
+    {
+      "id": "TOKEN-STATUS",
+      "component": "My Profile",
+      "versions": [
+        "0.3.0"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "review_required",
+      "controls": "Verify the token name before changing status. Server authorization and CSRF checks apply."
+    },
+    {
+      "id": "VERSION-LIST",
+      "component": "All Versions",
+      "versions": [
+        "0.3.0"
+      ],
+      "classification": "OBSERVATION",
+      "assessment": "review_required",
+      "controls": "Choose 20 or 200 for large artifacts. All requests batches of at most 100 and retains the complete result in the browser."
+    }
+  ],
+  "next_review": "2027-03-31",
+  "source_archive_sha256": "93e4fc3f2a1e4fb0d4c502ce29d5e5055160c43ad9d1776a38bb6296b46401e0"
+}

@@ -1,5 +1,26 @@
 # Integrity Server release notes
 
+## Integrity Server 0.3.0
+
+Published 2026-12-25 UTC. [Release index](server/releases.json).
+
+`ghcr.io/micpoda/integrity@sha256:8a03b600a4387733951097c58825732658e0c95b719964048edaf5972c02def5`
+
+Filter active versions before choosing the newest 20, 200 or all matches.
+Recommendation actions appear above lifecycle changes. Select an eligible
+status in My Profile to enable or disable a token immediately.
+
+System administrators can switch between Health and Settings. An orange
+Maintenance badge identifies a manual pause as the only readiness blocker.
+Standalone notices work without the workspace or database. The public
+overview describes the optional read-only MCP library.
+
+Ten Python runtime packages and the Python 3.14.11 base image were refreshed.
+The upgrade from 0.2.4 keeps schema 10, REST v1 and Manifest 1. Client 0.1.2
+passed isolated HTTPS checks. Isolate traffic, retain the previous image
+and verify an independent backup before upgrading. Check readiness and
+effective access before reopening.
+
 ## Integrity Server 0.2.4
 
 Published 2026-12-19 UTC. [Release index](server/releases.json).

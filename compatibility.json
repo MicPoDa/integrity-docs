@@ -359,6 +359,38 @@
         ]
       ],
       "platform_image_id": "sha256:788ceb77af146cc84064c3c45882671348e7fa92164b5a6e4e2707f2cf92b3d5"
+    },
+    {
+      "server": "0.3.0",
+      "image": "ghcr.io/micpoda/integrity@sha256:8a03b600a4387733951097c58825732658e0c95b719964048edaf5972c02def5",
+      "image_kind": "Release manifest digest",
+      "schema": 1,
+      "client": "0.1.2",
+      "verified_on": "2026-12-25",
+      "wheel_sha256": "51dfe417a47c9814305e1c74c6235eea1a1a1421f14ee09bbc4da369abf1b7ce",
+      "platform": "Linux x86_64, CPython 3.14",
+      "support": null,
+      "contracts": {
+        "rest": "v1",
+        "manifest": 1,
+        "configuration": 1,
+        "registry": 1,
+        "cli_response": 1,
+        "sdk": "0.1.2"
+      },
+      "capabilities": [
+        [
+          "REST delivery",
+          "Verified",
+          "Exact and recommended"
+        ],
+        [
+          "REST management",
+          "Verified",
+          "29 routes, Reader denial, import and recovery"
+        ]
+      ],
+      "platform_image_id": "sha256:03c36dc6dddda4526553bdb1fee55c3164036c01db5643d86b71a78eb5e54ea1"
     }
   ],
   "mcp": "Separate read-only server option, disabled by default. No Client MCP adapter.",
