@@ -115,7 +115,7 @@ assessment and upgrade instructions before replacing an older installation.
 
 The service provides an informational web page, public technical endpoints, OpenAPI and
 protected Web APIs,
-immutable instance identity, a local SQLite database (schema **12**, users,
+immutable instance identity, a local SQLite database (schema **13**, users,
 grants, sessions and draft content), embedded forward migrations, persistent
 maintenance, structured daily
 logging, an administrative CLI, verified backup/restore, local login, a
@@ -297,7 +297,7 @@ password hashes; keep directories private and encrypt external copies as appropr
 Only one web process uses a data directory.
 
 The extended manual and operator documentation is included under
-`/usr/share/integrity/` in newly built images. It is not served as another HTTP app.
+`/usr/share/integrity/` in newly built images. Open `/help/` for the public HTML edition.
 License: **MIT**, included at `/usr/share/integrity/LICENSE`.
 
 ## Initial administrator and account operations
