@@ -1,0 +1,143 @@
+{
+  "product": "server",
+  "version": "0.5.0",
+  "revision": 1,
+  "review_date": "2026-12-26",
+  "artifact": {
+    "platform": "linux/amd64",
+    "manifest": "sha256:de27dbb589555187c0017185a66b4c726a8a71c6f02e623018f631ea7be5ddf8",
+    "image_id": "sha256:5f8d868555d7c06594a1ce1fb25912be1b70aab4963c983367d90ee8d384375c",
+    "status": "published"
+  },
+  "scope": "Linux amd64, Python 3.14.11, 30 external runtime packages and 87 Debian binary packages. Schema 13, ownership transfer, automatic renewal and offline Help. Native reachability remains uncertain.",
+  "baseline": "0.4.0.json",
+  "findings": [
+    {
+      "id": "RENEWAL",
+      "component": "Automatic renewal",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Renewal extends the same secret. Repeated renewal without a cap can prolong access indefinitely. Set an expiry cap, restrict the local scheduler and revoke exposed tokens immediately. Stopping renewal leaves the existing expiry intact. Review unbounded credentials separately."
+    },
+    {
+      "id": "OWNER",
+      "component": "System ownership transfer",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "System Admins can identify private Artifacts and transfer them to an active Editor, including themselves if eligible. Restrict this role, confirm the selection, review the recorded reason and protect the history in backups."
+    },
+    {
+      "id": "HELP",
+      "component": "Offline Help",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Help topics linked from signed-in pages are also available anonymously. Review all bundled guides before publication and keep internal operating records out of the documentation package."
+    },
+    {
+      "id": "RESTORE",
+      "component": "Schema 13",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Before upgrading from schema 11, isolate traffic and verify a backup with the matching 0.4.0 configuration and image. Restore that combination for rollback. Older software cannot safely open the upgraded database."
+    },
+    {
+      "id": "MCP-WRITE",
+      "component": "MCP management",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "An authorized agent can alter drafts, publish or withdraw content. Keep management disabled unless needed. Use Reader credentials for delivery. Enable only reviewed Artifacts and require human confirmation for consequential actions."
+    },
+    {
+      "id": "REVISIONS",
+      "component": "REST and MCP management",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Revisions reject stale writes but cannot settle lost replies. Re-read state and reconcile before retrying. Upgrade to Client 0.2.0 for REST management. Version deletion requires owner confirmation in the Web workspace."
+    },
+    {
+      "id": "SQLITE",
+      "component": "SQLite",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Source matches do not establish applicability. Keep database and backup inputs trusted. Avoid arbitrary SQL."
+    },
+    {
+      "id": "OPENSSL",
+      "component": "OpenSSL",
+      "versions": [
+        "0.5.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Keep certificate validation enabled and review updated runtime and system packages. Source matches require separate reachability analysis."
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "RawValue map conversion may bypass validation.",
+      "fixed_in": "1.0.157",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0649.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Value deserialization may exhaust the stack.",
+      "fixed_in": "1.0.157",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0650.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Boolean map keys may produce an invalid UTF-8 diagnostic.",
+      "fixed_in": "1.0.156",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0659.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "component": "url 2.5.8",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Nested URL origin calculation may exhaust the stack.",
+      "fixed_in": "2.5.9",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0592.html"
+    }
+  ],
+  "next_review": "2027-03-31",
+  "source_archive_sha256": "93e4fc3f2a1e4fb0d4c502ce29d5e5055160c43ad9d1776a38bb6296b46401e0",
+  "tracker": {
+    "trixie_open_source_matches": 132,
+    "kev_date": "2026-12-23",
+    "kev_matches": 0,
+    "pypi_locked_external_versions": 49,
+    "pypi_active_advisories": 0,
+    "sqlite3_open_source_matches": 50,
+    "openssl_open_source_matches": 3
+  }
+}

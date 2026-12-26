@@ -1,6 +1,10 @@
 # Integrity Server release notes
 
-## Integrity Server 0.5.0 (unreleased)
+## Integrity Server 0.5.0
+
+Published 2026-12-26 UTC. [Release index](server/releases.json)
+· [Security review](security/server/0.5.0.md)
+· [Components](server/components/0.5.0.json)
 
 Server 0.5.0 moves from schema 11 to 13. Keep the matching 0.4.0 image,
 configuration and verified schema 11 backup together for rollback. Review
