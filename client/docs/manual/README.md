@@ -336,8 +336,8 @@ and local package workflows need no new confirmation.
 
 | Action | Required change |
 | --- | --- |
-| create-artifact, create-version, copy-version, import (including resume) | Add a reviewed dry run and explicit confirmation on both servers |
-| publish, lifecycle, recommend, clear-recommendation, distribution, delete-version | Keep confirmation and regenerate plans with the new client |
+| create-artifact, create-version, copy-version, import (including resume) | Add a reviewed dry run and explicit confirmation on the revision-aware server |
+| publish, lifecycle, recommend, clear-recommendation, distribution | Keep confirmation and regenerate plans with the new client |
 | replace-policy | Only with Artifact policy. Review sibling exposure and future scope in addition to the expected ID and policy |
 
 1. Use `--json --non-interactive remote ACTION` with the intended inputs and
@@ -360,21 +360,19 @@ and local package workflows need no new confirmation.
 
 ### Select and review delivery policy
 
-Editor writes require anonymous HTTPS GET of /openapi.json at the configured
-base. From Client 0.1.2, the client checks the /rest/v1/ management routes
-and how the Version response exposes visibility and channels. The Server
-release number does not select the interface. Extra routes are allowed.
-Both read-only fields require both Artifact policy operations. Without
-those operations the Version fields must both be writable. Unknown or inconsistent contracts block writes. Reader
-delivery has no discovery requirement. Inspect policy_model in the plan.
+Client 0.2.0 uses anonymous HTTPS GET of /openapi.json before
+management writes. Check the Server 0.4.0 management contract with required
+Artifact and Version revision headers. Older servers remain eligible for
+Reader delivery. They cannot accept writes from this Client. The release
+number alone does not select an interface.
 
-- Version policy (for example Server 0.1.2). New drafts default to protected and Web
-  only. Use distribution on the selected Version. Copy fields govern inheritance.
-- Artifact policy (for example Server 0.2.0 and 0.2.2). New parents default to protected with
-  web, rest and mcp selected. Selection does not start a service. Drafts
-  inherit even public or all-off settings. Management access remains separate.
-  Version distribution accepts only an equal assertion. A difference returns
-  conflict with artifact_policy_required. Never change siblings to fix an import.
+New parents are private with Web, REST and MCP delivery selected.
+The owner controls collaboration and can change distribution across all
+Versions. Verify the scope and every sibling before sharing. Only the owner
+can delete a Version in the Web workspace. Draft File removal is separate.
+The Client binds edits to the state observed during review. If a revision
+has changed, compare the current state and reconcile local edits first.
+Discard any stale confirmation. Do not retry an uncertain outcome blindly.
 
 Read the parent with `integrity-client --json remote policy --key example-skill`.
 For a reviewed change use the returned artifact_id as expected_artifact_id,
@@ -422,6 +420,12 @@ source status unchanged. Use --source-id with copy-source, --revision with revis
 require --expected-file-id and --expected-sha256. Content writes verified draft
 bytes exclusively to a new --output filename in the current directory.
 
+For add, replace, rename, remove-file and metadata, save the output of
+`integrity-client --json remote version --key example-skill --version one`
+in a private file and review it. Supply that file with `--reviewed review.json`
+or pass the Version object as `reviewed` to the SDK. Both IDs and revisions must
+still match. After a conflict read again and reconcile before retrying.
+
 ```sh
 integrity-client remote version --key example-skill --version one
 integrity-client remote integrity --key example-skill --version one
@@ -431,7 +435,7 @@ integrity-client remote logout
 ```
 
 For create-artifact, create-version, copy-version, import, replace-policy,
-publish, lifecycle (including withdrawal), delete-version, recommend,
+publish, lifecycle (including withdrawal), recommend,
 clear-recommendation and distribution, inspect the plan, then replace
 --dry-run with --confirm followed by its exact confirmation fingerprint.
 Every request rechecks server access. Review the parent recommendation too.
@@ -446,8 +450,13 @@ remote = Remote(Config.load(Paths.discover()))
 remote.whoami()
 versions = remote.run("versions", key="example-skill", limit=10)
 plan = remote.import_directory(
-    "./sample", key="example-skill", version="one", title="Example",
-    include=["SKILL.md", "assets/guide.txt"], kind="skill", dry_run=True,
+    "./sample",
+    key="example-skill",
+    version="one",
+    title="Example",
+    include=["SKILL.md", "assets/guide.txt"],
+    kind="skill",
+    dry_run=True,
 )
 ```
 

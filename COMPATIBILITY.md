@@ -2,6 +2,15 @@
 
 [Products](PRODUCTS.md) · [Machine-readable matrix](compatibility.json)
 
+## Client 0.2.0
+
+On 2026-12-26 the Linux x86_64 wheel passed isolated HTTPS checks against
+the Server 0.4.0 candidate. Creation, upload, stale edit rejection, publication
+and two-file import passed. Client 0.2.0 refuses management against 0.3.0.
+Client 0.1.2 cannot perform unguarded writes to 0.4.0. Suspend writers
+during coordinated upgrades. Version deletion requires the Web owner.
+See [release notes](client/releases/0.2.0/RELEASE_NOTES.md).
+
 ## Client 0.1.2
 
 Isolated HTTPS on Linux x86_64 and Python 3.14, 2026-12-19 and 2026-12-25.

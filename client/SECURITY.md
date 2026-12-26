@@ -1,5 +1,8 @@
 # Security boundaries
 
+Client 0.2.0 blocks incompatible management writes. Use the paired
+Server 0.4.0 contract and review each revision conflict before resubmitting.
+
 Use a dedicated Reader credential for delivery and
 verify the intended HTTPS origin. A matching hash proves consistency with a
 manifest. It cannot establish skill safety or publisher identity.
