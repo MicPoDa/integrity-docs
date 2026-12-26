@@ -4,7 +4,32 @@
 · [Security reports](https://github.com/MicPoDa/integrity-docs/blob/main/SECURITY.md)
 · [Compatibility](https://github.com/MicPoDa/integrity-docs/blob/main/COMPATIBILITY.md)
 
-**Server 0.4.0 / schema 11.** Review all policies before enabling access. New Artifacts
+**Server 0.5.0 / schema 13.**
+
+## What's new in 0.5.0
+
+Filter Artifacts by owner and compare REST and MCP management side by side.
+Owners can edit contributions and both management settings in one save.
+Select an active Editor to transfer ownership. System administrators can
+also transfer ownership under **System → Ownership** with a reason and
+confirmation. The current owner and system administrators can review the history.
+
+**My Profile → Access Tokens** and **User Administration → Access Tokens**
+show ten tokens per page. Owners can select 30 days, 60 days or the latest
+allowed expiry. System administrators set separate limits for Reader and
+Editor grants under **System → Settings**.
+
+Open **Help** on the overview or in the workspace for the installed
+version's guides. They open in a separate tab and work without internet access.
+
+Choose **Automatic renewal** for each finite token you want to keep active.
+The operator schedules one daily local `integrity token renew-due` job.
+Preview with `integrity token renew-due --dry-run`. Without a deadline,
+repeated renewal can keep the same secret usable indefinitely.
+
+## Before you start
+
+Review all policies before enabling access. New Artifacts
 are private. Manual creation enables Web, REST and MCP flags by default.
 New Skills created by ZIP import start with all three flags disabled. One policy covers all Versions.
 MCP is disabled by default. Retain the
@@ -19,17 +44,26 @@ No import publishes a Version. Automatic search and collapsible Files and
 History views simplify navigation. My Profile supports an optional time zone.
 Stored timestamps stay in UTC.
 
-In 0.3.0, Artifact details show the newest 20, 200 or all matching Versions.
+Artifact details show the newest 20, 200 or all matching Versions.
 Select **Active only** to hide drafts and older lifecycle states. Recommendation
 actions appear above lifecycle changes. In **My Profile → Access Tokens**,
 select an eligible status to disable or enable your token directly.
 
-System administrators can switch between Health and Settings. An orange
+System administrators can switch between Health, Settings and Ownership. An orange
 **Maintenance** badge means manual maintenance alone blocks readiness.
 Other failures still show **Degraded**. The public maintenance notice works
 without the database or workspace assets.
 
-Before upgrading from 0.3.0, isolate traffic and writers. Verify a schema-10
+Before upgrading from 0.4.0, pause writers and isolate traffic.
+Verify a schema 11 backup, a separate recovery copy and the matching
+0.4.0 image and configuration. Startup adds transfer history and token
+limits, then renewal policy and history in schema 13. Check ownership, contributions, delivery, token
+expiry, sign-in, database integrity and the paired Client before reopening.
+Take a new schema 13 backup. To roll back, restore the verified schema 11
+backup with 0.4.0 in isolation. Never open schema 13 with older software.
+Review any changes since the backup before switching traffic.
+
+For the earlier 0.3.0 to 0.4.0 upgrade, isolate traffic and writers. Verify a schema-10
 backup, an independent recovery copy and the matching prior image. Startup
 migrates to schema 11. Existing creators become owners. If any creator
 cannot act as an active Editor, set INTEGRITY_MIGRATION_OWNER explicitly
@@ -71,7 +105,7 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Server **0.4.0 / schema 11** includes independent backup storage,
+Server **0.5.0 / schema 13** includes independent backup storage,
 compact Version states/counts, bounded descriptions and owner expiry-only changes
 with accessible Token status/warning symbols and a separate content restore that
 preserves current credentials. Review the operating risks in
@@ -81,7 +115,7 @@ assessment and upgrade instructions before replacing an older installation.
 
 The service provides an informational web page, public technical endpoints, OpenAPI and
 protected Web APIs,
-immutable instance identity, a local SQLite database (schema **11**, users,
+immutable instance identity, a local SQLite database (schema **12**, users,
 grants, sessions and draft content), embedded forward migrations, persistent
 maintenance, structured daily
 logging, an administrative CLI, verified backup/restore, local login, a
@@ -119,7 +153,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.4.0
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.5.0
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```
@@ -352,9 +386,14 @@ not an assertion that the public image or documentation has been updated.
 
 ## Reader clients and REST delivery
 
-My Account / Access Tokens issues own Reader credentials for effective readers
-(including editors). The default is 90 days; a custom UTC expiry or explicitly
-unbounded validity can be selected. Copy the credential once and protect it;
+In My Profile, Readers can issue Reader tokens. Editors can also issue Editor tokens.
+For both creation and expiry changes, finite validity runs from one hour
+to the configured maximum measured from now. The issued grant determines
+the limit. Defaults are 180 days for Reader and 90 for Editor, configurable
+from 1 to 365 days each. An omitted expiry uses 90 days capped by that limit.
+Existing expiries and unbounded tokens survive limit changes. You can issue
+an unbounded token explicitly. A finite expiry cannot become unbounded.
+Expired or revoked tokens cannot be renewed. Copy the credential once and protect it;
 list,
 administrator and CLI views never return old secrets or verifiers. Separate
 clients
@@ -386,14 +425,10 @@ OpenAPI
 at /openapi.json describes actual responses and Bearer/public requirements.
 The packaged manual includes a self-contained Reader-token client guide.
 
-Administrative recovery adds integrity token list USERNAME, token disable
-TOKEN_ID,
-token revoke TOKEN_ID and token revoke-all USERNAME. No CLI secret issuance,
-external write REST, OAuth, MCP or new runtime dependency is introduced. Schema
-6
-requires compatible current code; downgrade requires preserved older code and
-compatible
-pre-upgrade data in a separate recovery target. No automatic reverse migration.
+Local administrators can inspect, disable or revoke credentials with
+`integrity token list USERNAME`, `integrity token disable TOKEN_ID`,
+`integrity token revoke TOKEN_ID` and `integrity token revoke-all USERNAME`.
+Only the owner can issue a token in the Web workspace.
 
 ## Selective Version creation in the local test instance
 
@@ -455,16 +490,17 @@ later changes are lost. Restore invalidates sessions/tokens, so sign in again an
 consciously issue required replacement credentials. Publication does not deploy
 or migrate an existing installation automatically.
 
-## 0.2.4 content recovery
+## Content recovery
 
 The trusted offline CLI operation `integrity backup restore-content SOURCE
 --replace` restores the complete content snapshot while retaining current users,
 passwords, roles, tokens (all current expiry/status data) and login limits. Web
-sessions are invalidated. Same-instance complete schema-10 source and valid current
+sessions are invalidated. Same-instance complete schema-13 source and valid current
 security are mandatory. Source-only credentials never become usable; current
 credentials missing from the source remain. Existing Artifact management and delivery
-settings stay current. Restored-only Artifacts are protected with all delivery
-and external management disabled. Inspect `backup restore-content SOURCE --preview`
+settings stay current. Artifacts found only in the backup start private with the original creator as owner.
+Delivery, contributions and external management start disabled. Current token
+limits and transfer history stay in place. Inspect `backup restore-content SOURCE --preview`
 offline. Resolve conflicts before replacement. Full
 `backup restore` is unchanged and still revokes restored tokens. Use the documented offline procedure and trusted sources; current security must
 remain valid. Review SECURITY.md before deployment.

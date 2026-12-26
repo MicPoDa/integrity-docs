@@ -1,5 +1,18 @@
 # Integrity Server release notes
 
+## Integrity Server 0.5.0 (unreleased)
+
+Server 0.5.0 moves from schema 11 to 13. Keep the matching 0.4.0 image,
+configuration and verified schema 11 backup together for rollback. Review
+ownership transfer history, separate REST and MCP controls and the new
+grant-specific expiry limits. Client 0.2.0 remains the management client.
+
+Open Help for offline guides. Token owners can opt finite credentials into
+automatic renewal. No existing credential is enrolled. Operators must
+schedule one local daily job and can preview it with
+`integrity token renew-due --dry-run`. Set deadlines to limit repeated
+extensions. Access Token lists now support filtering and pagination.
+
 ## Integrity Server 0.4.0
 
 Published 2026-12-26 UTC. [Release index](server/releases.json)
