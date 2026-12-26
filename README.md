@@ -12,10 +12,12 @@ Filter Artifacts by owner and compare REST and MCP management side by side.
 Owners can edit contributions and both management settings in one save.
 Select an active Editor to transfer ownership. System administrators can
 also transfer ownership under **System → Ownership** with a reason and
-confirmation. The current owner and system administrators can review the history.
+confirmation. Filter and select multiple Artifacts for one atomic transfer.
+A conflict cancels the entire selection. The current owner and system administrators can review the history.
 
 **My Profile → Access Tokens** and **User Administration → Access Tokens**
-show ten tokens per page. Owners can select 30 days, 60 days or the latest
+show ten tokens per page. Filter by renewal and click **On** or **Off**
+to review the duration, deadline and status. Owners can select 30 days, 60 days or the latest
 allowed expiry. System administrators set separate limits for Reader and
 Editor grants under **System → Settings**.
 

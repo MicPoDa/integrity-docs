@@ -11,7 +11,8 @@ Open Help for offline guides. Token owners can opt finite credentials into
 automatic renewal. No existing credential is enrolled. Operators must
 schedule one local daily job and can preview it with
 `integrity token renew-due --dry-run`. Set deadlines to limit repeated
-extensions. Access Token lists now support filtering and pagination.
+extensions. Filter Access Tokens by renewal and review durations in the list.
+System Admins can transfer a filtered selection of Artifacts atomically.
 
 ## Integrity Server 0.4.0
 
