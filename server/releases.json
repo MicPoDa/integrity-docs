@@ -100,6 +100,20 @@
       "manifest_schema": 1,
       "mcp_default": false,
       "notes": "../RELEASE_NOTES.md"
+    },
+    {
+      "version": "0.4.0",
+      "manifest": "sha256:9aa84a79a0961894be54aa85a3a2d9c78534161cd2887c7909f6034cebfaace9",
+      "tag": "v0.4.0",
+      "status": "published",
+      "components": "components/0.4.0.json",
+      "published_at": "2026-12-26",
+      "config": "sha256:0ee1a9e3b29dac51423604040b87cee98e0385e2b89af0cfd8fb1a21fb94ff9b",
+      "schema": 11,
+      "rest": "v1",
+      "manifest_schema": 1,
+      "mcp_default": false,
+      "notes": "../RELEASE_NOTES.md"
     }
   ]
 }

@@ -16,6 +16,7 @@ security, maintenance, response-time or support guarantee.
 | Server | [0.2.2](security/server/0.2.2.md) | Verified release and ZIP import review | [JSON](security/server/0.2.2.json) |
 | Server | [0.2.4](security/server/0.2.4.md) | Verified image, System controls and migration | [JSON](security/server/0.2.4.json) |
 | Server | [0.3.0](security/server/0.3.0.md) | Verified release, dependency and UI review | [JSON](security/server/0.3.0.json) |
+| Server | [0.4.0](security/server/0.4.0.md) | Verified image, management and migration | [JSON](security/server/0.4.0.json) |
 | Client | [0.1.0](security/client/0.1.0.md) | Interoperability only | [JSON](security/client/0.1.0.json) |
 | Client | [0.1.1](security/client/0.1.1.md) | Published wheel, operational risks | [JSON](security/client/0.1.1.json) |
 | Client | [0.1.2](security/client/0.1.2.md) | Published wheel, operational risks | [JSON](security/client/0.1.2.json) |

@@ -5,7 +5,7 @@
 ## Client 0.2.0
 
 On 2026-12-26 the Linux x86_64 wheel passed isolated HTTPS checks against
-the Server 0.4.0 candidate. Creation, upload, stale edit rejection, publication
+the [Server 0.4.0 release](server/releases.json). Creation, upload, stale edit rejection, publication
 and two-file import passed. Client 0.2.0 refuses management against 0.3.0.
 Client 0.1.2 cannot perform unguarded writes to 0.4.0. Suspend writers
 during coordinated upgrades. Version deletion requires the Web owner.
@@ -107,7 +107,8 @@ policy editing. Directory import requires protected Web-only distribution
 and may leave a manageable parent and an empty draft. Inspect before retry.
 
 Before 1.0, documented incompatible changes are possible within REST v1.
-MCP is a separate read-only Server option disabled by default.
+The 0.2.0 MCP test below covers read-only delivery. Server 0.4.0 also offers
+separately enabled management. The Client wheel has no MCP adapter.
 Neither Client implements MCP. No general platform support is implied.
 
 ## Native MCP

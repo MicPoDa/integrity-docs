@@ -391,9 +391,36 @@
         ]
       ],
       "platform_image_id": "sha256:03c36dc6dddda4526553bdb1fee55c3164036c01db5643d86b71a78eb5e54ea1"
+    },
+    {
+      "server": "0.4.0",
+      "image": "ghcr.io/micpoda/integrity@sha256:9aa84a79a0961894be54aa85a3a2d9c78534161cd2887c7909f6034cebfaace9",
+      "image_kind": "Release manifest digest",
+      "schema": 1,
+      "client": "0.2.0",
+      "verified_on": "2026-12-26",
+      "wheel_sha256": "9fc51d7030ace92de67394b1f82334d38aae5bd341bde116f92bdbdf1515d69b",
+      "platform": "Linux x86_64, CPython 3.14",
+      "support": null,
+      "contracts": {
+        "rest": "v1",
+        "manifest": 1,
+        "configuration": 1,
+        "registry": 1,
+        "cli_response": 1,
+        "sdk": "0.2.0"
+      },
+      "capabilities": [
+        [
+          "REST management",
+          "Verified",
+          "Isolated HTTPS creation, upload, stale review rejection, publication and multi-file import. Web-only Version deletion."
+        ]
+      ],
+      "platform_image_id": "sha256:0ee1a9e3b29dac51423604040b87cee98e0385e2b89af0cfd8fb1a21fb94ff9b"
     }
   ],
-  "mcp": "Separate read-only server option, disabled by default. No Client MCP adapter.",
+  "mcp": "Optional Server endpoint. 0.4.0 management requires separate global and Artifact enablement. No Client MCP adapter.",
   "native_mcp": {
     "server": "0.2.0",
     "image": "ghcr.io/micpoda/integrity@sha256:e53123daa2f1198103c23ee35aa129c16c9f5355cfd032e550e11653da916883",

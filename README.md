@@ -4,10 +4,10 @@
 · [Security reports](https://github.com/MicPoDa/integrity-docs/blob/main/SECURITY.md)
 · [Compatibility](https://github.com/MicPoDa/integrity-docs/blob/main/COMPATIBILITY.md)
 
-**Server 0.3.0 / schema 10.** Review all policies before enabling access. New Artifacts
-are protected. Manual creation enables Web, REST and MCP flags by default.
+**Server 0.4.0 / schema 11.** Review all policies before enabling access. New Artifacts
+are private. Manual creation enables Web, REST and MCP flags by default.
 New Skills created by ZIP import start with all three flags disabled. One policy covers all Versions.
-Read-only MCP is disabled by default. Retain the
+MCP is disabled by default. Retain the
 verified prior backup and matching image for offline rollback. No in-place downgrade.
 REST v1 Version distribution changes that differ return 409 artifact_policy_required.
 Client 0.1.0 directory imports require protected Web-only policy and can leave empty
@@ -27,14 +27,18 @@ select an eligible status to disable or enable your token directly.
 System administrators can switch between Health and Settings. An orange
 **Maintenance** badge means manual maintenance alone blocks readiness.
 Other failures still show **Degraded**. The public maintenance notice works
-without the database or workspace assets. Upgrading from 0.2.4 keeps schema 10.
+without the database or workspace assets.
 
-Before upgrading directly from 0.2.2 or 0.2.3, isolate traffic and writers.
-Verify a schema-9 backup and an independent recovery copy. Retain the prior
-image and configuration. Startup migrates to schema 10 and preserves existing
-grants. Only the console can assign the separate `system_admin` role.
-Check sign-in, database integrity and effective access. Take a new schema-10
-backup before reopening. Never start the older image against schema 10.
+Before upgrading from 0.3.0, isolate traffic and writers. Verify a schema-10
+backup, an independent recovery copy and the matching prior image. Startup
+migrates to schema 11. Existing creators become owners. If any creator
+cannot act as an active Editor, set INTEGRITY_MIGRATION_OWNER explicitly
+to an active Editor account for migration. Inspect the assignments,
+contribution rights and distribution before reopening. Existing shared
+Artifacts retain collaboration. MCP management starts off. Verify sign-in,
+database integrity and the paired Client. Take a new schema-11 backup.
+For rollback restore the prior backup with the matching old image and
+configuration in isolation. Never open schema 11 with earlier software.
 
 Use System to check health and readiness. System administrators can restrict
 REST, REST management and MCP or enable manual maintenance. MCP also requires
@@ -50,9 +54,13 @@ retrieved file. Require separate authorization for consequential actions.
 Keep MCP disabled during upgrades and recovery. Review every Artifact and
 effective Reader grant before considering a separate enablement.
 
-For REST Editor automation, use Client 0.1.2. Client 0.1.1 rejects writes to this Server during preflight.
-Client 0.1.2 checks the REST v1 routes and policy fields in OpenAPI
-independently of the Server release number. Keep anonymous HTTPS access
+For REST Editor automation use Client 0.2.0. Older Clients cannot safely
+manage this release. Review both IDs and revisions before editing. On a
+conflict, read again and reconcile changes. Only the owner with Editor
+rights can delete a Version in the Web workspace. REST and MCP cannot.
+MCP management requires global and per-Artifact enablement. An Editor
+token can publish or withdraw content within the account's rights.
+Reader tokens cannot write. Keep anonymous HTTPS access
 to /openapi.json available. Review the compatibility matrix, reconcile
 interrupted imports and regenerate confirmations before resuming writes.
 
@@ -63,7 +71,7 @@ files, JSON Manifests and explicit verified publication.
 
 ## Availability and capabilities
 
-Server **0.3.0 / schema 10** includes independent backup storage,
+Server **0.4.0 / schema 11** includes independent backup storage,
 compact Version states/counts, bounded descriptions and owner expiry-only changes
 with accessible Token status/warning symbols and a separate content restore that
 preserves current credentials. Review the operating risks in
@@ -73,7 +81,7 @@ assessment and upgrade instructions before replacing an older installation.
 
 The service provides an informational web page, public technical endpoints, OpenAPI and
 protected Web APIs,
-immutable instance identity, a local SQLite database (schema **10**, users,
+immutable instance identity, a local SQLite database (schema **11**, users,
 grants, sessions and draft content), embedded forward migrations, persistent
 maintenance, structured daily
 logging, an administrative CLI, verified backup/restore, local login, a
@@ -83,8 +91,8 @@ workspace, user administration and Artifact/Skill draft management.
 Reader and Editor Access Tokens authenticate external clients. Public/protected
 read-only `/rest/v1` delivery remains independent of the Editor-only
 `/rest/v1/management` API. Artifact-wide management settings are controlled only by
-Web Editors: existing/Web-created Artifacts start protected, REST-created Artifacts
-start manageable. Tokens cannot administer users, tokens or their management gate.
+owners in the Web workspace. New Artifacts start private. REST creation
+enables REST management. Tokens cannot administer users, tokens or their management gate.
 Lifecycle, explicit recommendation, historical access and terminal deletion remain
 shared services. There is no automatic publication or recommendation.
 
@@ -111,7 +119,7 @@ docker run -d --name integrity-demo --pull always --platform linux/amd64 \
   --security-opt no-new-privileges:true --publish 127.0.0.1:8080:8000 \
   --mount type=volume,source=integrity-demo-data,target=/var/lib/integrity \
   --mount type=volume,source=integrity-demo-logs,target=/var/log/integrity \
-  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.3.0
+  --env INTEGRITY_LOCAL_HTTP=true ghcr.io/micpoda/integrity:0.4.0
 printf 'OK: Local test instance started; check health and readiness at http://localhost:8080/.\n'
 )
 ```

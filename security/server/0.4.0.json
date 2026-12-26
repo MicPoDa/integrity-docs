@@ -1,0 +1,91 @@
+{
+  "product": "server",
+  "version": "0.4.0",
+  "revision": 1,
+  "review_date": "2026-12-26",
+  "artifact": {
+    "platform": "linux/amd64",
+    "manifest": "sha256:9aa84a79a0961894be54aa85a3a2d9c78534161cd2887c7909f6034cebfaace9",
+    "image_id": "sha256:0ee1a9e3b29dac51423604040b87cee98e0385e2b89af0cfd8fb1a21fb94ff9b",
+    "status": "published"
+  },
+  "scope": "Linux amd64, Python 3.14.11, 30 external runtime packages, 87 Debian binary packages. Dependency review and new management exposure. No complete native call graph.",
+  "baseline": "0.3.0.json",
+  "findings": [
+    {
+      "id": "MCP-WRITE",
+      "component": "MCP management",
+      "versions": [
+        "0.4.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "An authorized agent can alter drafts, publish or withdraw content. Keep management disabled unless needed. Use Reader credentials for delivery. Enable only reviewed Artifacts and require human confirmation for consequential actions."
+    },
+    {
+      "id": "OWNER",
+      "component": "Schema 11 migration",
+      "versions": [
+        "0.4.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Collaboration remains enabled on migrated shared content. Verify creator and fallback ownership before restoring access. Check contribution rights and channels. Keep a recoverable schema 10 backup."
+    },
+    {
+      "id": "REVISIONS",
+      "component": "REST and MCP management",
+      "versions": [
+        "0.4.0"
+      ],
+      "classification": "RISK",
+      "assessment": "residual",
+      "controls": "Revisions reject stale writes but cannot settle lost replies. Re-read state and reconcile before retrying. Upgrade to Client 0.2.0 for REST management. Version deletion requires owner confirmation in the Web workspace."
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "RawValue map conversion may bypass validation.",
+      "fixed_in": "1.0.157",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0649.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Value deserialization may exhaust the stack.",
+      "fixed_in": "1.0.157",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0650.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "component": "serde_json 1.0.151",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Boolean map keys may produce an invalid UTF-8 diagnostic.",
+      "fixed_in": "1.0.156",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0659.html"
+    },
+    {
+      "id": "RUSTSEC-2026-0592",
+      "component": "url 2.5.8",
+      "classification": "RISK",
+      "assessment": "unresolved",
+      "impact": "Nested URL origin calculation may exhaust the stack.",
+      "fixed_in": "2.5.9",
+      "source": "https://rustsec.org/advisories/RUSTSEC-2026-0592.html"
+    }
+  ],
+  "next_review": "2027-03-31",
+  "source_archive_sha256": "93e4fc3f2a1e4fb0d4c502ce29d5e5055160c43ad9d1776a38bb6296b46401e0",
+  "tracker": {
+    "trixie_open_source_matches": 132,
+    "kev_date": "2026-12-23",
+    "kev_matches": 0,
+    "pypi_locked_external_versions": 47,
+    "pypi_active_advisories": 0
+  }
+}

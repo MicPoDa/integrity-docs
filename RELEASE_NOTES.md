@@ -1,5 +1,32 @@
 # Integrity Server release notes
 
+## Integrity Server 0.4.0
+
+Published 2026-12-26 UTC. [Release index](server/releases.json)
+· [Security review](security/server/0.4.0.md)
+· [Compatibility](COMPATIBILITY.md)
+
+`ghcr.io/micpoda/integrity@sha256:9aa84a79a0961894be54aa85a3a2d9c78534161cd2887c7909f6034cebfaace9`
+
+**Breaking management change.** Use Client 0.2.0 for REST writes.
+Review IDs and revisions before editing. On conflict read again and
+reconcile local work. Only an owner with Editor rights can delete a
+Version through the Web workspace. Withdrawal keeps the source available
+for authorized copying. New Artifacts are private. Owners can transfer
+ownership or allow contributions. Filter the list by access and visibility.
+
+**Before upgrading**, suspend writers and isolate traffic. Keep a verified
+schema 10 backup, independent recovery copy and matching previous image.
+Migration to schema 11 preserves existing collaboration. Set
+`INTEGRITY_MIGRATION_OWNER` to an active Editor if a creator is unavailable.
+Review assignments, contributions and access before restoring service.
+Roll back using the prior backup and matching image together.
+
+MCP draft, publication, lifecycle and recommendation tools start disabled.
+Enable only for trusted editors and selected Artifacts. Reader tokens
+cannot write. Review the [remaining risks](security/server/0.4.0.json),
+including four unresolved native advisories, before deployment.
+
 ## Integrity Server 0.3.0
 
 Published 2026-12-25 UTC. [Release index](server/releases.json).
